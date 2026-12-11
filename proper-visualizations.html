@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Proper-name charts · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="proper-visualizations">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="properVisualizations"></h1>
+        <p class="tool-caption" data-i18n="homeToolProperVizDesc"></p>
+      </div>
+      <div class="tool-grid viz-index-grid">
+        <a class="tool-card" href="proper-overview.html">
+          <span class="tool-title" data-i18n="properOverviewTitle"></span>
+          <span class="tool-desc" data-i18n="properExploreCaption"></span>
+          <span class="tool-cta" data-i18n="homeToolProperVizCta"></span>
+        </a>
+        <a class="tool-card" href="proper-paths.html">
+          <span class="tool-title" data-i18n="properPaths"></span>
+          <span class="tool-desc" data-i18n="properPathsCaption"></span>
+          <span class="tool-cta" data-i18n="homeToolProperVizCta"></span>
+        </a>
+      </div>
+    </main>
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("proper-visualizations");
+      App.applyI18n();
+    </script>
+  </body>
+</html>

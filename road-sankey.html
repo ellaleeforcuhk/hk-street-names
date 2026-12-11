@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Sankey · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body class="viz-body sankey-body" data-page="road-sankey">
+    <header class="viz-header">
+      <a class="viz-brand" href="index.html">
+        <span class="brand-plate" aria-hidden="true">
+          <span class="brand-en">HK STREET NAMES</span>
+          <span class="brand-zh">香港道路名稱</span>
+        </span>
+        <h1 data-i18n="toolSankey"></h1>
+      </a>
+      <div class="viz-header-actions">
+        <div class="mode-btn-group" id="modeGroup">
+          <button class="mode-btn active" type="button" data-mode="random" data-i18n="randomMode"></button>
+          <button class="mode-btn" type="button" data-mode="top" data-i18n="topFreqMode"></button>
+        </div>
+        <div class="settings-wrap">
+          <button class="settings-btn" id="settingsBtn" type="button" data-i18n="settings"></button>
+          <div class="settings-dropdown" id="settingsPanel" hidden>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="topTerms"></span><output id="topNValue">27</output></span>
+              <input id="topN" type="range" min="1" max="50" value="27" />
+            </label>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="maxZhTrans"></span><output id="maxZhValue">20</output></span>
+              <input id="maxZh" type="range" min="1" max="20" value="20" />
+            </label>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="backTransLimit"></span><output id="maxBackValue">20</output></span>
+              <input id="maxBack" type="range" min="1" max="20" value="20" />
+            </label>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="minOccurrence"></span><output id="minCountValue">1</output></span>
+              <input id="minCount" type="range" min="1" max="10" value="1" />
+            </label>
+          </div>
+        </div>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button class="lang-option" type="button" data-lang="en">EN</button>
+          <button class="lang-option" type="button" data-lang="zh">繁中</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="viz-main sankey-main">
+      <div class="viz-canvas sankey-canvas" id="chart"></div>
+    </main>
+
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script src="assets/js/charts.js"></script>
+    <script>
+      App.parseQuery();
+      App.applyI18n();
+      App.bindLanguageSwitches();
+
+      var rows = [];
+      var mode = "random";
+      var seed = 42;
+
+      function updateOutputs() {
+        document.getElementById("topNValue").textContent = document.getElementById("topN").value;
+        document.getElementById("maxZhValue").textContent = document.getElementById("maxZh").value;
+        document.getElementById("maxBackValue").textContent = document.getElementById("maxBack").value;
+        document.getElementById("minCountValue").textContent = document.getElementById("minCount").value;
+      }
+
+      function render() {
+        updateOutputs();
+        Charts.roadSankey3(document.getElementById("chart"), rows, {
+          mode: mode,
+          seed: seed,
+          topN: Number(document.getElementById("topN").value),
+          maxZh: Number(document.getElementById("maxZh").value),
+          maxBack: Number(document.getElementById("maxBack").value),
+          minCount: Number(document.getElementById("minCount").value),
+        });
+      }
+
+      document.getElementById("modeGroup").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        mode = btn.getAttribute("data-mode");
+        if (mode === "random") seed += 17;
+        document.querySelectorAll("#modeGroup .mode-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        render();
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", function () {
+        var panel = document.getElementById("settingsPanel");
+        panel.hidden = !panel.hidden;
+      });
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".settings-wrap")) {
+          document.getElementById("settingsPanel").hidden = true;
+        }
+      });
+
+      ["topN", "maxZh", "maxBack", "minCount"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", render);
+      });
+
+      window.onAppRender = render;
+
+      var resizeTimer;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(render, 150);
+      });
+
+      App.loadData().then(function (data) {
+        rows = data;
+        var count = App.countBy(rows, "road_term_en").size;
+        var topN = document.getElementById("topN");
+        topN.max = count;
+        topN.value = count;
+        render();
+      });
+    </script>
+  </body>
+</html>

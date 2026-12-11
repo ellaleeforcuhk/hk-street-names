@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Category Atlas · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="proper-overview">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="properOverviewTitle"></h1>
+        <p class="tool-caption" data-i18n="properExploreCaption"></p>
+      </div>
+      <section class="proper-overview">
+        <div class="overview-grid" id="overviewGrid"></div>
+      </section>
+    </main>
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("proper-visualizations");
+      App.applyI18n();
+      var rows = [];
+      function render() {
+        var grid = document.getElementById("overviewGrid");
+        grid.innerHTML = "";
+        var defs = [
+          { title: App.t("properMethodLabel"), key: "proper_name_method", accent: "var(--sign-green)" },
+          { title: App.t("filterNamingDirection"), key: "naming_direction", accent: "var(--signal-red)" },
+          { title: App.t("filterPhoneticBasis"), key: "phonetic_basis", accent: "var(--road-yellow)" },
+          { title: App.t("filterSemanticAdjustment"), key: "semantic_adjustment", accent: "#1f5f8b" },
+        ];
+        defs.forEach(function (def) {
+          var card = document.createElement("div");
+          card.className = "overview-card";
+          card.style.borderTopColor = def.accent;
+          var title = document.createElement("h3");
+          title.textContent = def.title;
+          card.appendChild(title);
+          App.sortedEntries(App.countBy(rows, def.key)).forEach(function (entry) {
+            var row = document.createElement("div");
+            row.className = "overview-row";
+            var label = document.createElement("span");
+            label.className = "overview-label";
+            label.textContent = entry[0];
+            var bar = document.createElement("span");
+            bar.className = "overview-bar";
+            var fill = document.createElement("span");
+            fill.className = "overview-fill";
+            fill.style.background = def.accent;
+            fill.style.width = Math.max(2, Math.round((entry[1] / rows.length) * 100)) + "%";
+            bar.appendChild(fill);
+            var value = document.createElement("span");
+            value.className = "overview-value";
+            value.textContent = entry[1];
+            row.appendChild(label);
+            row.appendChild(bar);
+            row.appendChild(value);
+            card.appendChild(row);
+          });
+          grid.appendChild(card);
+        });
+      }
+      window.onAppI18n = function () { if (rows.length) render(); };
+      window.onAppRender = function () { if (rows.length) render(); };
+      App.loadData().then(function (data) {
+        rows = data;
+        render();
+      });
+    </script>
+  </body>
+</html>

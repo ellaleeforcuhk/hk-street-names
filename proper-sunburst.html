@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Proper-name sunburst · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="proper-sunburst">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="toolSunburst"></h1>
+        <p class="tool-caption" data-i18n="properSunburstCaption"></p>
+      </div>
+      <div class="chart-body chart-body-large" id="chart"></div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script src="assets/js/charts.js"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("proper-sunburst");
+      App.applyI18n();
+      var rows = [];
+      function render() {
+        Charts.sunburst(document.getElementById("chart"), App.filterRows(rows), {
+          onPick: function (d) {
+            var p = new URLSearchParams();
+            if (d.depth === 1) p.set("method", d.name);
+            if (d.depth === 2) p.set("phonetic_basis", d.name);
+            if (d.depth === 3) p.set("semantic_adjustment", d.name);
+            window.location.href = "proper-explore.html?" + p.toString();
+          },
+        });
+      }
+      window.onAppRender = render;
+      App.loadData().then(function (data) { rows = data; render(); });
+    </script>
+  </body>
+</html>

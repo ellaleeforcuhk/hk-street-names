@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Road-term network · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="road-network">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="toolNetwork"></h1>
+        <p class="tool-caption" data-i18n="vizNetworkCaption"></p>
+      </div>
+      <div class="chart-controls">
+        <label><span data-i18n="topNodes"></span><select id="topN"><option value="25">25</option><option value="40" selected>40</option><option value="60">60</option><option value="all">All</option></select></label>
+        <label><span data-i18n="minWeight"></span><select id="minWeight"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label><span data-i18n="keyword"></span><input id="keyword" type="text" /></label>
+      </div>
+      <p class="zoom-tip" data-i18n="zoomTip"></p>
+      <div class="chart-body chart-body-large" id="chart"></div>
+    </main>
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script src="assets/js/charts.js"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("road-network");
+      App.applyI18n();
+      var rows = [];
+      function render() {
+        var topN = document.getElementById("topN").value;
+        Charts.roadNetwork(document.getElementById("chart"), rows, {
+          topN: topN === "all" ? topN : Number(topN),
+          minWeight: Number(document.getElementById("minWeight").value),
+          keyword: document.getElementById("keyword").value,
+          onPick: function (d) {
+            var p = new URLSearchParams();
+            p.set("mode", /^[\u3400-\u9fff]/.test(d.term) ? "zh" : "en");
+            p.set("term", d.term);
+            window.location.href = "road-search.html?" + p.toString();
+          },
+        });
+      }
+      document.getElementById("topN").addEventListener("change", render);
+      document.getElementById("minWeight").addEventListener("change", render);
+      document.getElementById("keyword").addEventListener("input", render);
+      window.onAppRender = render;
+      App.loadData().then(function (data) { rows = data; render(); });
+    </script>
+  </body>
+</html>

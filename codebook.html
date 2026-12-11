@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Method &amp; Codebook · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+    <style>
+      .codebook-view { max-width: 1080px; margin: 0 auto; }
+      .cb-lede { max-width: 64ch; margin: 0.6rem 0 2rem; color: var(--muted); }
+      .cb-nav {
+        position: sticky; top: var(--header-height); z-index: 40;
+        display: flex; flex-wrap: wrap; gap: 0.4rem;
+        padding: 0.65rem 0; border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(6px);
+      }
+      .cb-nav a {
+        color: var(--ink); text-decoration: none; font-size: 0.82rem;
+        padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 999px;
+      }
+      .cb-nav a:hover { border-color: var(--ink); }
+      .cb-stats {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 2rem 0 2.6rem;
+      }
+      .cb-stat { border: 1px solid var(--line); border-top: 3px solid var(--sign-green); padding: 1rem; }
+      .cb-stat strong { display: block; font-size: 1.8rem; line-height: 1.1; }
+      .cb-stat span { color: var(--muted); font-size: 0.86rem; }
+      .cb-section { margin: 2.6rem 0 3rem; scroll-margin-top: calc(var(--header-height) + 52px); }
+      .cb-section > h2 { border-bottom: 1px solid var(--ink); padding-bottom: 0.4rem; }
+      .cb-section > p, .cb-section li { color: #343a35; }
+      .cb-unit { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+      .cb-unit .cb-chip { border: 1px solid var(--line); padding: 0.9rem; }
+      .cb-unit .cb-chip b { color: var(--sign-green); }
+      .cb-field-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+      .cb-field-table th, .cb-field-table td { border: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+      .cb-field-table th { background: #e9e8df; }
+      .cb-card { border: 1px solid var(--line); border-left: 4px solid var(--sign-green); padding: 1.1rem 1.2rem; margin: 1rem 0; }
+      .cb-card.p-semantic { border-left-color: var(--signal-red); }
+      .cb-card.p-substitution { border-left-color: var(--road-yellow); }
+      .cb-card h3 { margin: 0 0 0.4rem; }
+      .cb-card .cb-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      .cb-pair { margin: 0.45rem 0; padding-left: 0.6rem; border-left: 2px solid var(--line); }
+      .cb-pair .src { color: var(--ink); }
+      .cb-pair .tgt { color: var(--sign-green-deep); }
+      .cb-ok { color: var(--sign-green); }
+      .cb-no { color: var(--signal-red); }
+      .cb-flow { counter-reset: step; list-style: none; padding: 0; margin: 1rem 0; }
+      .cb-flow li { position: relative; padding: 0.5rem 0 0.5rem 2.2rem; border-bottom: 1px dashed var(--line); }
+      .cb-flow li::before {
+        counter-increment: step; content: counter(step);
+        position: absolute; left: 0; top: 0.55rem; width: 1.5rem; height: 1.5rem;
+        display: grid; place-items: center; border-radius: 50%;
+        background: var(--sign-green); color: #fff; font-size: 0.78rem; font-weight: 500;
+      }
+      .cb-bar-head { display: grid; grid-template-columns: 210px 1fr 86px; gap: 0.6rem; margin: 0.8rem 0 0.25rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+      .cb-bar-row { display: grid; grid-template-columns: 210px 1fr 86px; gap: 0.6rem; align-items: center; margin: 0.4rem 0; font-size: 0.88rem; }
+      .cb-bar-track { display: block; background: #e9e8df; height: 12px; border-radius: 999px; overflow: hidden; }
+      .cb-bar-fill { display: block; height: 100%; background: var(--sign-green); }
+      .cb-bar-fill { min-width: 2px; }
+      .cb-bar-value { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+      .cb-bar-value strong { font-weight: 500; }
+      .cb-bar-value small { color: var(--muted); font-size: 0.72rem; }
+      .cb-bar-fill.semantic { background: var(--signal-red); }
+      .cb-bar-fill.substitution { background: var(--road-yellow); }
+      .cb-bar-fill.mixed { background: #1f5f8b; }
+      .cb-note { border: 1px dashed var(--signal-red); padding: 0.8rem 1rem; color: var(--muted); font-size: 0.88rem; }
+      .cb-method-note { max-width: 72ch; margin: 0.4rem 0 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+      .cb-log { border-left: 3px solid var(--sign-green); padding-left: 1rem; margin: 0.8rem 0; }
+      @media (max-width: 720px) {
+        .cb-stats { grid-template-columns: repeat(2, 1fr); }
+        .cb-unit { grid-template-columns: 1fr; }
+        .cb-bar-head, .cb-bar-row { grid-template-columns: 140px 1fr 76px; }
+        .cb-field-table { font-size: 0.82rem; }
+        .cb-section { scroll-margin-top: calc(var(--header-height) + 76px); }
+      }
+    </style>
+  </head>
+  <body data-page="codebook">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="prose-view codebook-view">
+      <div class="prose-wrap">
+        <header class="cb-hero">
+          <p class="hero-kicker">
+            <span class="lang-en">Method &amp; Codebook</span>
+            <span class="lang-zh">方法與編碼簿</span>
+          </p>
+          <h1 data-i18n="codebookTitle"></h1>
+          <p class="cb-lede lang-en">
+            The coding rules behind the Hong Kong street-name corpus: what was coded, the proper-name categories, the decision order, and the log of changes. All 4,557 entries were manually checked against this codebook.
+          </p>
+          <p class="cb-lede lang-zh">
+            這是香港道路名稱語料背後的編碼規則：編碼單位是什麼、專名如何分類、判斷順序為何，以及每次修訂的理由。全部 4,557 筆詞條均已依本編碼簿人工核對。
+          </p>
+        </header>
+
+        <nav class="cb-nav" aria-label="Codebook sections">
+          <a href="#unit"><span class="lang-en">Unit</span><span class="lang-zh">分析單位</span></a>
+          <a href="#fields"><span class="lang-en">Fields</span><span class="lang-zh">編碼欄位</span></a>
+          <a href="#categories"><span class="lang-en">Categories</span><span class="lang-zh">核心分類</span></a>
+          <a href="#flow"><span class="lang-en">Decision order</span><span class="lang-zh">判斷順序</span></a>
+          <a href="#boundary"><span class="lang-en">Boundary cases</span><span class="lang-zh">邊界案例</span></a>
+          <a href="#distribution"><span class="lang-en">Distribution</span><span class="lang-zh">分佈</span></a>
+          <a href="#reliability"><span class="lang-en">Reliability</span><span class="lang-zh">可靠性</span></a>
+          <a href="#revision"><span class="lang-en">Revision log</span><span class="lang-zh">修訂記錄</span></a>
+        </nav>
+
+        <section class="cb-stats">
+          <div class="cb-stat"><strong>4,557</strong><span><span class="lang-en">bilingual pairs</span><span class="lang-zh">中英路名配對</span></span></div>
+          <div class="cb-stat"><strong>100%</strong><span><span class="lang-en">manually checked</span><span class="lang-zh">已人工核對</span></span></div>
+          <div class="cb-stat"><strong>3</strong><span><span class="lang-en">base categories / 7 observed labels</span><span class="lang-zh">基礎類別／7 個觀察標籤</span></span></div>
+          <div class="cb-stat"><strong>235</strong><span><span class="lang-en">research notes</span><span class="lang-zh">研究備註</span></span></div>
+        </section>
+
+        <section class="cb-section" id="unit">
+          <h2><span class="lang-en">What was coded</span><span class="lang-zh">編碼單位</span></h2>
+          <p class="lang-en">
+            Each record is one bilingual street-name pair. The generic road term is separated from the proper name, and the classification applies to the proper name only.
+          </p>
+          <p class="lang-zh">
+            每筆記錄是一組中英路名配對。分析時先把「道路通名」與「專名」分開，分類只作用於專名，通名只作對照。
+          </p>
+          <div class="cb-unit">
+            <div class="cb-chip"><b>EN</b><br />A Kung Kok Shan <mark>Road</mark><br /><span class="cb-label">proper name + road term</span></div>
+            <div class="cb-chip"><b>繁中</b><br />亞公角山<mark>路</mark><br /><span class="cb-label">專名 + 通名</span></div>
+          </div>
+        </section>
+
+        <section class="cb-section" id="fields">
+          <h2><span class="lang-en">Coding fields</span><span class="lang-zh">編碼欄位</span></h2>
+          <p class="lang-en">Four fields describe each pair. The proper-name method is the core analytical category; the others are supporting annotations.</p>
+          <p class="lang-zh">每筆配對用四個欄位描述。專名處理方式是核心分析類別，其餘三個是輔助標註。</p>
+          <table class="cb-field-table">
+            <thead><tr><th><span class="lang-en">Field</span><span class="lang-zh">欄位</span></th><th><span class="lang-en">Role</span><span class="lang-zh">作用</span></th><th><span class="lang-en">Values</span><span class="lang-zh">取值數</span></th></tr></thead>
+            <tbody>
+              <tr><td>naming_direction</td><td><span class="lang-en">Which name formed the other</span><span class="lang-zh">哪個名稱形成另一個</span></td><td>3</td></tr>
+              <tr><td>proper_name_method</td><td><span class="lang-en">How the proper name corresponds</span><span class="lang-zh">專名如何對應</span></td><td>7</td></tr>
+              <tr><td>phonetic_basis</td><td><span class="lang-en">Which sound system a transcription uses</span><span class="lang-zh">音譯所依據的語音系統</span></td><td>6</td></tr>
+              <tr><td>semantic_adjustment</td><td><span class="lang-en">Meaning added, dropped, or rewritten</span><span class="lang-zh">意義的增、減或改寫</span></td><td>6</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="cb-section" id="categories">
+          <h2><span class="lang-en">Core categories</span><span class="lang-zh">核心分類</span></h2>
+          <p class="lang-en">
+            The proper-name method has three base strategies that can co-occur. Combinations are written in a fixed order — Substitution, then Phonetic, then Semantic — joined with “+”.
+          </p>
+          <p class="lang-zh">
+            專名處理有三個可同時出現的基本策略。組合標籤按固定順序寫成：先替代、再音譯、再意譯，用「+」連接。
+          </p>
+          <p class="lang-en">
+            The three base strategies are the analytical categories of this codebook. The seven observed labels are combinations of these categories, not seven independent categories.
+          </p>
+          <p class="lang-zh">
+            三個基本策略是本編碼簿的分析類別；七個觀察標籤是它們的組合，並非七個獨立類別。
+          </p>
+
+          <article class="cb-card">
+            <span class="cb-label">1 · Phonetic</span>
+            <h3><span class="lang-en">Phonetic (音譯)</span><span class="lang-zh">音譯 Phonetic</span></h3>
+            <p class="lang-en"><b>Definition.</b> The proper name is reproduced primarily through sound. The Chinese characters encode the pronunciation of the source name rather than its lexical meaning.</p>
+            <p class="lang-zh"><b>定義。</b>專名主要以讀音重現；中文字所承載的是原名的發音，而非其詞義。</p>
+            <p class="lang-en"><b>Decision rule.</b> Choose Phonetic when the Chinese proper name can be read back to approximate the English pronunciation and the characters do not translate the source meaning.</p>
+            <p class="lang-zh"><b>判斷規則。</b>當中文專名能讀回、接近英文發音，且用字不翻譯原文意義時，標為 Phonetic。</p>
+            <div class="cb-pair"><span class="cb-ok">Positive</span> / 正面例子<br /><span class="src">A Kung Kok Shan Road</span> → <span class="tgt">亞公角山路</span>（亞公角讀回 A Kung Kok）</div>
+            <div class="cb-pair"><span class="cb-no">Negative</span> / 反面例子<br /><span class="src">Administration Road</span> → <span class="tgt">行政路</span>（翻譯意義，不是音譯）</div>
+            <div class="cb-pair"><span class="cb-label">Boundary</span> / 邊界案例<br /><span class="src">Aberdeen Street</span> → <span class="tgt">鴨巴甸街</span> 是 Phonetic，但 <span class="src">Aberdeen Main Road</span> → <span class="tgt">香港仔大道</span> 是 Substitution；同一原詞要按它在該筆的實際對應判斷。</div>
+          </article>
+
+          <article class="cb-card p-semantic">
+            <span class="cb-label">2 · Semantic</span>
+            <h3><span class="lang-en">Semantic (意譯)</span><span class="lang-zh">意譯 Semantic</span></h3>
+            <p class="lang-en"><b>Definition.</b> The proper name is reproduced through meaning. The Chinese characters translate the source sense rather than approximate its sound.</p>
+            <p class="lang-zh"><b>定義。</b>專名主要透過意義重現；中文字翻譯原名的詞義，而非以讀音近似為依據。</p>
+            <p class="lang-en"><b>Decision rule.</b> Choose Semantic when the Chinese proper name translates the English meaning and is not a sound transcription.</p>
+            <p class="lang-zh"><b>判斷規則。</b>當中文專名翻譯英文原義，且不是音譯時，標為 Semantic。</p>
+            <div class="cb-pair"><span class="cb-ok">Positive</span> / 正面例子<br /><span class="src">Administration Road</span> → <span class="tgt">行政路</span></div>
+            <div class="cb-pair"><span class="cb-no">Negative</span> / 反面例子<br /><span class="src">A Kung Kok Shan Road</span> → <span class="tgt">亞公角山路</span>（是音譯）</div>
+            <div class="cb-pair"><span class="cb-label">Boundary</span> / 邊界案例<br /><span class="src">Cape Drive</span> → <span class="tgt">環角徑</span>：Cape → 角是意譯，但多了「環」字，需另以 semantic_adjustment 記錄 Addition。</div>
+          </article>
+
+          <article class="cb-card p-substitution">
+            <span class="cb-label">3 · Substitution</span>
+            <h3><span class="lang-en">Substitution (替代)</span><span class="lang-zh">替代 Substitution</span></h3>
+            <p class="lang-en"><b>Definition.</b> The Chinese name is an established alternative with no direct sound or meaning relation to the English proper name. It usually reflects a local exonym or a conventional historical name.</p>
+            <p class="lang-zh"><b>定義。</b>中文採用與英文專名沒有直接音義關係的既定名稱；此類名稱多為本地慣用的外來地名，或由歷史沿革形成的固定稱法。</p>
+            <p class="lang-en"><b>Decision rule.</b> Choose Substitution when neither sound nor meaning explains the Chinese proper name and the name is a fixed local alternative.</p>
+            <p class="lang-zh"><b>判斷規則。</b>當音與義都無法解釋中文專名，且它是既定本地名稱時，標為 Substitution。</p>
+            <div class="cb-pair"><span class="cb-ok">Positive</span> / 正面例子<br /><span class="src">Aberdeen Main Road</span> → <span class="tgt">香港仔大道</span>（Aberdeen 與 香港仔 無直接音義對應）</div>
+            <div class="cb-pair"><span class="cb-no">Negative</span> / 反面例子<br /><span class="src">Administration Road</span> → <span class="tgt">行政路</span>（是意譯，不是替代）</div>
+            <div class="cb-pair"><span class="cb-label">Boundary</span> / 邊界案例<br /><span class="src">Canton Road</span> → <span class="tgt">廣東道</span>：源於歷史外來地名 Cantão 的誤譯，屬替代，需在備註說明沿革。</div>
+          </article>
+
+          <p class="lang-en">
+            <b>Combination rule.</b> Code each strategy as present or absent, then join the present parts in the order Substitution → Phonetic → Semantic. The seven observed labels are:
+          </p>
+          <p class="lang-zh">
+            <b>組合規則。</b>把每個策略標為「有／無」，再按 Substitution → Phonetic → Semantic 的順序合併。實際出現的七個標籤是：
+          </p>
+          <p class="cb-method-note">
+            <span class="lang-en">The bars below show the number and share of all 4,557 records for each observed label. Percentages use the full corpus as the denominator, not a subset.</span>
+            <span class="lang-zh">以下長條顯示每個觀察標籤在全部 4,557 筆記錄中的數量與佔比；百分比以完整語料為分母，而非子集。</span>
+          </p>
+          <div class="cb-bar-head">
+            <span><span class="lang-en">Category</span><span class="lang-zh">類別</span></span>
+            <span><span class="lang-en">Share of 4,557</span><span class="lang-zh">佔 4,557 筆的比例</span></span>
+            <span><span class="lang-en">Count / share</span><span class="lang-zh">數量／比例</span></span>
+          </div>
+          <div class="cb-bar-row"><span>Phonetic</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:73.8%"></span></span><span class="cb-bar-value"><strong>3,361</strong><small>73.8%</small></span></div>
+          <div class="cb-bar-row"><span>Phonetic+Semantic</span><span class="cb-bar-track"><span class="cb-bar-fill mixed" style="width:11.2%"></span></span><span class="cb-bar-value"><strong>511</strong><small>11.2%</small></span></div>
+          <div class="cb-bar-row"><span>Semantic</span><span class="cb-bar-track"><span class="cb-bar-fill semantic" style="width:9.4%"></span></span><span class="cb-bar-value"><strong>430</strong><small>9.4%</small></span></div>
+          <div class="cb-bar-row"><span>Substitution</span><span class="cb-bar-track"><span class="cb-bar-fill substitution" style="width:2.7%"></span></span><span class="cb-bar-value"><strong>123</strong><small>2.7%</small></span></div>
+          <div class="cb-bar-row"><span>Substitution+Semantic</span><span class="cb-bar-track"><span class="cb-bar-fill substitution" style="width:2.5%"></span></span><span class="cb-bar-value"><strong>112</strong><small>2.5%</small></span></div>
+          <div class="cb-bar-row"><span>Substitution+Phonetic</span><span class="cb-bar-track"><span class="cb-bar-fill substitution" style="width:0.4%"></span></span><span class="cb-bar-value"><strong>17</strong><small>0.4%</small></span></div>
+          <div class="cb-bar-row"><span>Substitution+Phonetic+Semantic</span><span class="cb-bar-track"><span class="cb-bar-fill substitution" style="width:0.1%"></span></span><span class="cb-bar-value"><strong>3</strong><small>0.1%</small></span></div>
+        </section>
+
+        <section class="cb-section" id="flow">
+          <h2><span class="lang-en">Decision order</span><span class="lang-zh">判斷順序</span></h2>
+          <ol class="cb-flow">
+            <li><span class="lang-en">Record naming direction first (source name), or “No clear direction”.</span><span class="lang-zh">先記錄命名方向（哪個名稱是來源），或標「No clear direction」。</span></li>
+            <li><span class="lang-en">Separate the road term and analyse the proper name only.</span><span class="lang-zh">分離道路通名，只分析專名。</span></li>
+            <li><span class="lang-en">Check Substitution: is it a fixed local name with no sound/meaning link?</span><span class="lang-zh">檢查替代：是否為無音義對應的既定本地名稱？</span></li>
+            <li><span class="lang-en">Check Phonetic: can the Chinese be read back to the English sound?</span><span class="lang-zh">檢查音譯：中文能否讀回英文發音？</span></li>
+            <li><span class="lang-en">Check Semantic: does the Chinese translate the English meaning?</span><span class="lang-zh">檢查意譯：中文是否翻譯英文原義？</span></li>
+            <li><span class="lang-en">Join the present strategies as Substitution → Phonetic → Semantic.</span><span class="lang-zh">按 Substitution → Phonetic → Semantic 合併出現的策略。</span></li>
+            <li><span class="lang-en">Annotate phonetic_basis when phonetic is present, and semantic_adjustment when meaning changed.</span><span class="lang-zh">若有音譯，再標 phonetic_basis；若意義有增減，再標 semantic_adjustment。</span></li>
+            <li><span class="lang-en">If unsure, record both options as a boundary case and choose one with a reason.</span><span class="lang-zh">不確定時記為邊界案例，保留兩個選項並說明最終選擇。</span></li>
+          </ol>
+        </section>
+
+        <section class="cb-section" id="boundary">
+          <h2><span class="lang-en">Boundary case</span><span class="lang-zh">邊界案例</span></h2>
+          <p class="lang-en">
+            “Aberdeen” shows why the unit of analysis is the proper name in context, not the English word alone.
+          </p>
+          <p class="lang-zh">
+            「Aberdeen」說明分析單位是「專名在當下路名的實際對應」，而不是英文原詞本身。
+          </p>
+          <ul>
+            <li><span class="src">Aberdeen Street</span> → <span class="tgt">鴨巴甸街</span>：Phonetic（粵語音譯）</li>
+            <li><span class="src">Aberdeen Main Road</span> → <span class="tgt">香港仔大道</span>：Substitution（既定本地名）</li>
+          </ul>
+          <p class="lang-en">
+            The same source word receives different labels because each pair was judged by what the Chinese name actually does. The codebook does not pre-decide this; it records the reason for each choice.
+          </p>
+          <p class="lang-zh">
+            同一個原詞得到不同標籤，因為每一筆都按中文名的實際功能判斷。編碼簿不預先替個案決定，而是記錄每次選擇的理由。
+          </p>
+        </section>
+
+        <section class="cb-section" id="distribution">
+          <h2><span class="lang-en">Distribution</span><span class="lang-zh">分佈</span></h2>
+          <p class="lang-en">Supporting annotations are shown separately so they are not read as a second, parallel codebook.</p>
+          <p class="lang-zh">輔助標註分開呈現，避免被誤讀成另一套平行編碼。</p>
+          <p class="cb-method-note">
+            <span class="lang-en">All bars in this section use the full 4,557 records as the denominator. N/A means the field does not apply; None means the field was judged but no adjustment was made. The final row groups rare values; exact counts are in the Coding sheet. Colours are for visual grouping only.</span>
+            <span class="lang-zh">本節所有長條均以全部 4,557 筆記錄為分母。「N/A」表示該欄不適用；「None」表示已作判斷但沒有語意調整。最後一列合併少數值，精確數字見 Coding 工作表。顏色只用於視覺分組，不代表額外分類。</span>
+          </p>
+          <div class="cb-bar-head">
+            <span><span class="lang-en">Category</span><span class="lang-zh">類別</span></span>
+            <span><span class="lang-en">Share of 4,557</span><span class="lang-zh">佔 4,557 筆的比例</span></span>
+            <span><span class="lang-en">Count / share</span><span class="lang-zh">數量／比例</span></span>
+          </div>
+          <h3><span class="lang-en">Naming direction</span><span class="lang-zh">命名方向</span></h3>
+          <div class="cb-bar-row"><span>zh-HK → en</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:74.3%"></span></span><span class="cb-bar-value"><strong>3,387</strong><small>74.3%</small></span></div>
+          <div class="cb-bar-row"><span>en → zh-HK</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:21.7%"></span></span><span class="cb-bar-value"><strong>987</strong><small>21.7%</small></span></div>
+          <div class="cb-bar-row"><span>No clear direction</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:4%"></span></span><span class="cb-bar-value"><strong>183</strong><small>4.0%</small></span></div>
+          <h3><span class="lang-en">Phonetic basis</span><span class="lang-zh">音譯依據</span></h3>
+          <div class="cb-bar-row"><span>Cantonese</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:84.9%"></span></span><span class="cb-bar-value"><strong>3,867</strong><small>84.9%</small></span></div>
+          <div class="cb-bar-row"><span>N/A</span><span class="cb-bar-track"><span class="cb-bar-fill mixed" style="width:14.6%"></span></span><span class="cb-bar-value"><strong>665</strong><small>14.6%</small></span></div>
+          <div class="cb-bar-row"><span>Mandarin / Hakka / Hokkien / Hakka+Cantonese</span><span class="cb-bar-track"><span class="cb-bar-fill mixed" style="width:0.6%"></span></span><span class="cb-bar-value"><strong>25</strong><small>0.6%</small></span></div>
+          <h3><span class="lang-en">Semantic adjustment</span><span class="lang-zh">語意調整</span></h3>
+          <div class="cb-bar-row"><span>N/A</span><span class="cb-bar-track"><span class="cb-bar-fill mixed" style="width:76.8%"></span></span><span class="cb-bar-value"><strong>3,501</strong><small>76.8%</small></span></div>
+          <div class="cb-bar-row"><span>None</span><span class="cb-bar-track"><span class="cb-bar-fill" style="width:20.8%"></span></span><span class="cb-bar-value"><strong>949</strong><small>20.8%</small></span></div>
+          <div class="cb-bar-row"><span>Paraphrase / Addition / Omission / Addition+Omission</span><span class="cb-bar-track"><span class="cb-bar-fill semantic" style="width:2.3%"></span></span><span class="cb-bar-value"><strong>107</strong><small>2.3%</small></span></div>
+        </section>
+
+        <section class="cb-section" id="reliability">
+          <h2><span class="lang-en">Reliability</span><span class="lang-zh">可靠性</span></h2>
+          <p class="lang-en">
+            The final workbook contains 4,557 pairs, and every entry was manually checked. All entries are marked <code>human_checked = Yes</code>. The codebook was fixed at three base categories and seven combination labels before full coding. A 25-entry calibration set confirmed the category boundaries, and a fixed 50-entry sample was checked manually against the same rules. The version log below records the initial definition and the final full-corpus application; a compact version also appears in the Method section of the Learning Report.
+          </p>
+          <p class="lang-zh">
+            最終工作簿包含 4,557 筆配對，全部詞條均已人工核對，並標記為 <code>human_checked = Yes</code>。編碼簿在正式編碼前即確定為三個基礎類別與七個組合標籤。25 筆校準樣本確認了類別邊界，其後以固定抽取的 50 筆樣本依同一套規則人工核對。下方版本記錄列出初版定義與全語料最終應用；Learning Report 的 Method 亦載有精簡版本。
+          </p>
+        </section>
+
+        <section class="cb-section" id="revision">
+          <h2><span class="lang-en">Revision log</span><span class="lang-zh">修訂記錄</span></h2>
+          <div class="cb-log">
+            <b>2026-11-26 · Version 1.0</b>
+            <p class="lang-en">Codebook version 1.0. The codebook was defined with three base categories — Phonetic, Semantic and Substitution — and seven combination labels recorded in a fixed order. It specified definitions, decision rules, positive and negative examples, and boundary cases. A 25-entry calibration set confirmed that the categories and boundaries could be applied consistently.</p>
+            <p class="lang-zh">編碼簿版本 1.0。編碼簿界定三個基礎類別——Phonetic、Semantic、Substitution——以及七個按固定順序記錄的組合標籤；同時列明定義、判斷規則、正反例與邊界案例。以 25 筆校準樣本確認各類別與邊界能夠一致套用。</p>
+          </div>
+          <div class="cb-log">
+            <b>2026-12-03 · Final</b>
+            <p class="lang-en">Final version 1.0. The same three-category scheme was applied to all 4,557 records. A fixed 50-entry sample was checked manually against the codebook, and every entry was manually checked. The final workbook records all 4,557 entries as <code>human_checked = Yes</code>. No category definitions were changed after the initial codebook was fixed.</p>
+            <p class="lang-zh">最終版本 1.0。同一套三類方案應用於全部 4,557 筆記錄；以固定抽取的 50 筆樣本依編碼簿人工核對，全部詞條亦已完成人工核對。最終工作簿將全部 4,557 筆標記為 <code>human_checked = Yes</code>。初版確定後，類別定義未再更改。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("codebook");
+      App.applyI18n();
+    </script>
+  </body>
+</html>

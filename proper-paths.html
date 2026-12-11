@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Sankey · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body class="viz-body sankey-body" data-page="proper-paths">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="viz-header">
+      <a class="viz-brand" href="index.html">
+        <span class="brand-plate" aria-hidden="true">
+          <span class="brand-en">HK STREET NAMES</span>
+          <span class="brand-zh">香港道路名稱</span>
+        </span>
+        <h1 data-i18n="properPaths"></h1>
+      </a>
+      <div class="viz-header-actions">
+        <div class="mode-btn-group" id="modeGroup">
+          <button class="mode-btn" type="button" data-mode="random" data-i18n="randomMode"></button>
+          <button class="mode-btn active" type="button" data-mode="top" data-i18n="topFreqMode"></button>
+        </div>
+        <div class="settings-wrap">
+          <button class="settings-btn" id="settingsBtn" type="button" data-i18n="settings"></button>
+          <div class="settings-dropdown" id="settingsPanel" hidden>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="topPaths"></span><output id="topPathsValue">26</output></span>
+              <input id="topPaths" type="range" min="1" max="26" value="26" />
+            </label>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="minCount"></span><output id="minCountValue">1</output></span>
+              <input id="minCount" type="range" min="1" max="10" value="1" />
+            </label>
+            <label class="settings-field">
+              <span class="settings-row"><span data-i18n="fontSize"></span><output id="fontSizeValue">12</output></span>
+              <input id="fontSize" type="range" min="8" max="20" value="12" />
+            </label>
+          </div>
+        </div>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button class="lang-option" type="button" data-lang="en">EN</button>
+          <button class="lang-option" type="button" data-lang="zh">繁中</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="viz-main sankey-main" id="main">
+      <div class="viz-canvas sankey-canvas" id="flowChart"></div>
+    </main>
+
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.applyI18n();
+      App.bindLanguageSwitches();
+
+      var rows = [];
+      var mode = "top";
+      var seed = 42;
+
+      function updateOutputs() {
+        document.getElementById("topPathsValue").textContent = document.getElementById("topPaths").value;
+        document.getElementById("minCountValue").textContent = document.getElementById("minCount").value;
+        document.getElementById("fontSizeValue").textContent = document.getElementById("fontSize").value;
+      }
+
+      function shuffleWithSeed(items, seedValue) {
+        var arr = items.slice();
+        var state = (seedValue || 1) >>> 0;
+        for (var i = arr.length - 1; i > 0; i--) {
+          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+          var j = state % (i + 1);
+          var tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        var unchanged = arr.length > 1 && arr.every(function (item, index) { return item === items[index]; });
+        if (unchanged) arr.reverse();
+        return arr;
+      }
+
+      function pathColor(name) {
+        var palette = ["#146b46", "#c73e3a", "#b68a25", "#1f5f8b", "#6e7b75"];
+        var hash = 0;
+        name.split("").forEach(function (ch) { hash = (hash * 31 + ch.charCodeAt(0)) >>> 0; });
+        return palette[hash % palette.length];
+      }
+
+      function pathKey(row) {
+        return [row.naming_direction, row.proper_name_method, row.phonetic_basis, row.semantic_adjustment].join("\u0001");
+      }
+
+      function countPaths(data) {
+        var keys = new Set();
+        data.forEach(function (row) { keys.add(pathKey(row)); });
+        return keys.size;
+      }
+
+      function renderFlow() {
+        updateOutputs();
+        var el = document.getElementById("flowChart");
+        d3.select(el).selectAll("*").remove();
+
+        var minCount = Number(document.getElementById("minCount").value);
+        var topPaths = Number(document.getElementById("topPaths").value);
+        var fontSize = Number(document.getElementById("fontSize").value);
+
+        var layers = [
+          { key: "naming_direction", label: App.t("filterNamingDirection"), color: "#c73e3a" },
+          { key: "proper_name_method", label: App.t("properMethodLabel"), color: "#146b46" },
+          { key: "phonetic_basis", label: App.t("filterPhoneticBasis"), color: "#b68a25" },
+          { key: "semantic_adjustment", label: App.t("filterSemanticAdjustment"), color: "#1f5f8b" },
+        ];
+        var pathMap = new Map();
+        rows.forEach(function (row) {
+          var key = pathKey(row);
+          pathMap.set(key, (pathMap.get(key) || 0) + 1);
+        });
+        var paths = Array.from(pathMap.entries()).map(function (entry) {
+          return { values: entry[0].split("\u0001"), count: entry[1] };
+        }).sort(function (a, b) { return b.count - a.count; });
+        paths = paths.filter(function (path) { return path.count >= minCount; }).slice(0, topPaths);
+        paths.forEach(function (path, index) { path.index = index; });
+
+        var width = Math.max(860, el.clientWidth || 900);
+        var height = 900;
+        var top = 84;
+        var bottom = 60;
+        var left = 200;
+        var right = 220;
+        var nodeW = 14;
+        var gap = 16;
+        var columnGap = (width - left - right) / (layers.length - 1);
+        var columnX = layers.map(function (_, index) { return left + index * columnGap; });
+        var total = rows.length;
+        var states = [];
+
+        layers.forEach(function (layer, layerIndex) {
+          var entries = App.sortedEntries(App.countBy(rows, layer.key));
+          if (mode === "random") entries = shuffleWithSeed(entries, seed + layerIndex * 97);
+          var usable = height - top - bottom - gap * Math.max(0, entries.length - 1);
+          var scale = usable / total;
+          var y = top;
+          var nodes = entries.map(function (entry) {
+            var node = { name: entry[0], count: entry[1], y0: y, y1: y + entry[1] * scale };
+            y = node.y1 + gap;
+            return node;
+          });
+          var nodeMap = new Map(nodes.map(function (node) { return [node.name, node]; }));
+          var offsets = new Map(nodes.map(function (node) { return [node.name, node.y0]; }));
+          paths.forEach(function (path) {
+            var node = nodeMap.get(path.values[layerIndex]);
+            var sliceH = path.count * scale;
+            path.slices = path.slices || [];
+            path.slices[layerIndex] = {
+              y0: offsets.get(node.name),
+              y1: offsets.get(node.name) + sliceH,
+            };
+            offsets.set(node.name, offsets.get(node.name) + sliceH);
+          });
+          states.push({ nodes: nodes });
+        });
+
+        var svg = d3.select(el).append("svg").attr("viewBox", "0 0 " + width + " " + height);
+        layers.forEach(function (layer, index) {
+          svg.append("text")
+            .attr("x", columnX[index] + nodeW / 2)
+            .attr("y", 34)
+            .attr("text-anchor", "middle")
+            .attr("font-family", "Archivo, Noto Sans TC, sans-serif")
+            .attr("font-size", 13)
+            .attr("font-weight", 700)
+            .attr("fill", layer.color)
+            .text(layer.label);
+        });
+
+        var links = svg.append("g");
+        paths.forEach(function (path) {
+          for (var i = 0; i < layers.length - 1; i++) {
+            var s = path.slices[i];
+            var t = path.slices[i + 1];
+            var sx = columnX[i] + nodeW;
+            var tx = columnX[i + 1];
+            var mx = (sx + tx) / 2;
+            var d = "M" + sx + "," + s.y0 +
+              " C" + mx + "," + s.y0 + " " + mx + "," + t.y0 + " " + tx + "," + t.y0 +
+              " L" + tx + "," + t.y1 +
+              " C" + mx + "," + t.y1 + " " + mx + "," + s.y1 + " " + sx + "," + s.y1 + " Z";
+            links.append("path")
+              .attr("class", "flow-link")
+              .attr("data-path", path.index)
+              .attr("d", d)
+              .attr("fill", pathColor(path.values[1]))
+              .attr("fill-opacity", 0.35)
+              .append("title")
+              .text(path.values.join(" → ") + ": " + path.count);
+          }
+        });
+
+        var nodeGroups = svg.append("g");
+        layers.forEach(function (layer, layerIndex) {
+          states[layerIndex].nodes.forEach(function (node) {
+            var x = columnX[layerIndex];
+            nodeGroups.append("rect")
+              .attr("class", "flow-node")
+              .attr("data-layer", layerIndex)
+              .attr("data-name", node.name)
+              .attr("x", x)
+              .attr("y", node.y0)
+              .attr("width", nodeW)
+              .attr("height", Math.max(2, node.y1 - node.y0))
+              .attr("fill", layer.color)
+              .attr("stroke", "#f4f2ec")
+              .attr("stroke-width", 1);
+            var labelLeft = layerIndex === 0 || layerIndex === 2;
+            nodeGroups.append("text")
+              .attr("class", "flow-label")
+              .attr("x", labelLeft ? x - 10 : x + nodeW + 10)
+              .attr("y", (node.y0 + node.y1) / 2 + 4)
+              .attr("text-anchor", labelLeft ? "end" : "start")
+              .attr("font-size", fontSize)
+              .attr("font-weight", 600)
+              .attr("fill", "#101512")
+              .attr("stroke", "#f4f2ec")
+              .attr("stroke-width", 3)
+              .attr("paint-order", "stroke")
+              .attr("pointer-events", "none")
+              .text(node.name + " (" + node.count + ")");
+          });
+        });
+
+        function resetFlow() {
+          d3.select(el).selectAll(".flow-link").transition().duration(120).attr("fill-opacity", 0.35);
+          d3.select(el).selectAll(".flow-node, .flow-label").transition().duration(120).attr("opacity", 1);
+        }
+        d3.select(el).selectAll(".flow-link").on("mouseover", function () {
+          var pathIndex = Number(this.getAttribute("data-path"));
+          var path = paths[pathIndex];
+          if (!path) return;
+          d3.select(el).selectAll(".flow-link").transition().duration(120).attr("fill-opacity", function () {
+            return Number(this.getAttribute("data-path")) === pathIndex ? 0.82 : 0.05;
+          });
+          d3.select(el).selectAll(".flow-node").transition().duration(120).attr("opacity", function () {
+            var layerIndex = Number(this.getAttribute("data-layer"));
+            return this.getAttribute("data-name") === path.values[layerIndex] ? 1 : 0.14;
+          });
+          d3.select(el).selectAll(".flow-label").transition().duration(120).attr("opacity", 0.16);
+        }).on("mouseout", resetFlow);
+      }
+
+      document.getElementById("modeGroup").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        mode = btn.getAttribute("data-mode");
+        if (mode === "random") seed += 17;
+        document.querySelectorAll("#modeGroup .mode-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderFlow();
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", function () {
+        var panel = document.getElementById("settingsPanel");
+        panel.hidden = !panel.hidden;
+      });
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".settings-wrap")) {
+          document.getElementById("settingsPanel").hidden = true;
+        }
+      });
+
+      ["topPaths", "minCount", "fontSize"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderFlow);
+      });
+
+      window.onAppRender = function () { if (rows.length) renderFlow(); };
+
+      var resizeTimer;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderFlow, 150);
+      });
+
+      App.loadData().then(function (data) {
+        rows = data;
+        var slider = document.getElementById("topPaths");
+        var pathCount = countPaths(rows);
+        slider.max = pathCount;
+        slider.value = pathCount;
+        renderFlow();
+      });
+    </script>
+  </body>
+</html>

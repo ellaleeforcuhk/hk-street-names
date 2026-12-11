@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Proper-name search · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="proper-explore">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="properExploreTitle"></h1>
+        <p class="tool-caption" data-i18n="properExploreCaption"></p>
+      </div>
+      <section class="proper-browser" aria-labelledby="browserTitle">
+        <div class="proper-filter-panel">
+          <div class="proper-filter-grid">
+            <label class="proper-filter-select">
+              <span data-i18n="properMethodLabel"></span>
+              <select id="methodSelect"></select>
+            </label>
+            <div class="proper-filters" id="properFilters"></div>
+          </div>
+          <p class="control-hint" data-i18n="properSelectHint"></p>
+          <div class="proper-filter-footer">
+            <span id="exampleCount"></span>
+            <label class="page-size-control">
+              <span data-i18n="rowsPerPage"></span>
+              <select id="pageSize">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="all" data-i18n="all"></option>
+              </select>
+            </label>
+            <button class="text-button" id="clearFilters" type="button" data-i18n="clearFilters"></button>
+          </div>
+        </div>
+
+        <div class="table-head" id="examplesTop">
+          <h2 data-i18n="properExamplesTitle"></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table proper-examples-table">
+            <colgroup>
+              <col style="width: 35%" />
+              <col style="width: 25%" />
+              <col style="width: 40%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th data-i18n="colEnglishName"></th>
+                <th data-i18n="colChineseName"></th>
+                <th data-i18n="colNote"></th>
+              </tr>
+            </thead>
+            <tbody id="exampleBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination" hidden>
+          <button class="text-button" id="prevPage" type="button" data-i18n="previousPage"></button>
+          <span id="pageInfo"></span>
+          <button class="text-button" id="nextPage" type="button" data-i18n="nextPage"></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("proper-explore");
+      App.applyI18n();
+
+      var rows = [];
+      var qs = new URLSearchParams(window.location.search);
+      var method = qs.get("method") || "";
+      var pageSize = "25";
+      var currentPage = 1;
+      ["naming_direction", "phonetic_basis", "semantic_adjustment"].forEach(function (key) {
+        App.state.filters[key] = (qs.get(key) || "").split(",").filter(Boolean);
+      });
+
+      function syncUrl() {
+        var p = new URLSearchParams();
+        if (App.state.lang === "zh") p.set("lang", "zh");
+        if (method) p.set("method", method);
+        ["naming_direction", "phonetic_basis", "semantic_adjustment"].forEach(function (key) {
+          if (App.state.filters[key].length) p.set(key, App.state.filters[key].join(","));
+        });
+        window.history.replaceState(null, "", window.location.pathname + (p.toString() ? "?" + p.toString() : ""));
+      }
+
+      function visibleFilterFields() {
+        var candidates = ["naming_direction", "phonetic_basis", "semantic_adjustment"];
+        if (!method) return ["naming_direction"];
+        var baseRows = rows.filter(function (row) {
+          return row.proper_name_method === method;
+        });
+        return candidates.filter(function (key) {
+          return new Set(baseRows.map(function (row) { return row[key]; })).size > 1;
+        });
+      }
+
+      function filterLabel(key) {
+        return key === "naming_direction"
+          ? App.t("filterNamingDirection")
+          : key === "phonetic_basis" ? App.t("filterPhoneticBasis") : App.t("filterSemanticAdjustment");
+      }
+
+      function renderFilters() {
+        var wrap = document.getElementById("properFilters");
+        wrap.innerHTML = "";
+        var visible = visibleFilterFields();
+        var baseRows = method
+          ? rows.filter(function (row) { return row.proper_name_method === method; })
+          : rows;
+        ["naming_direction", "phonetic_basis", "semantic_adjustment"].forEach(function (key) {
+          if (visible.indexOf(key) === -1) App.state.filters[key] = [];
+        });
+        visible.forEach(function (key) {
+          var label = document.createElement("label");
+          label.className = "proper-filter-select";
+          var title = document.createElement("span");
+          title.textContent = filterLabel(key);
+          var select = document.createElement("select");
+          var placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent =
+            key === "naming_direction"
+              ? App.t("allNamingDirection")
+              : key === "phonetic_basis"
+                ? App.t("allPhoneticBasis")
+                : App.t("allSemanticAdjustment");
+          select.appendChild(placeholder);
+          App.sortedEntries(App.countBy(baseRows, key)).forEach(function (entry) {
+            var option = document.createElement("option");
+            option.value = entry[0];
+            option.textContent = entry[0] + " (" + entry[1] + ")";
+            select.appendChild(option);
+          });
+          var current = App.state.filters[key][0] || "";
+          var available = Array.from(select.options).some(function (o) { return o.value === current; });
+          select.value = available ? current : "";
+          if (!available) App.state.filters[key] = [];
+          select.addEventListener("change", function () {
+            App.state.filters[key] = select.value ? [select.value] : [];
+            currentPage = 1;
+            syncUrl();
+            renderExamples();
+          });
+          label.appendChild(title);
+          label.appendChild(select);
+          wrap.appendChild(label);
+        });
+      }
+
+      function filteredRows() {
+        return rows.filter(function (row) {
+          if (method && row.proper_name_method !== method) return false;
+          for (var key in App.state.filters) {
+            var vals = App.state.filters[key];
+            if (vals.length && vals.indexOf(String(row[key])) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function scrollToExamples() {
+        requestAnimationFrame(function () {
+          document.getElementById("examplesTop").scrollIntoView({ block: "start" });
+        });
+      }
+
+      function renderExamples() {
+        var examples = filteredRows();
+        var body = document.getElementById("exampleBody");
+        body.innerHTML = "";
+        document.getElementById("exampleCount").textContent =
+          examples.length + " " + App.t("examplesCount");
+        var pages = pageSize === "all" ? 1 : Math.max(1, Math.ceil(examples.length / Number(pageSize)));
+        currentPage = Math.min(Math.max(1, currentPage), pages);
+        var start = pageSize === "all" ? 0 : (currentPage - 1) * Number(pageSize);
+        var shown = pageSize === "all" ? examples : examples.slice(start, start + Number(pageSize));
+        shown.forEach(function (row) {
+          var tr = document.createElement("tr");
+          ["source_text", "target_text"].forEach(function (key) {
+            var td = document.createElement("td");
+            td.textContent = row[key] || "";
+            tr.appendChild(td);
+          });
+          var noteTd = document.createElement("td");
+          noteTd.textContent = row.coding_notes || App.t("properNoNotes");
+          tr.appendChild(noteTd);
+          body.appendChild(tr);
+        });
+        var pagination = document.getElementById("pagination");
+        pagination.hidden = pageSize === "all" || pages <= 1;
+        document.getElementById("pageInfo").textContent = App.t("page") + " " + currentPage + " / " + pages;
+        document.getElementById("prevPage").disabled = currentPage <= 1;
+        document.getElementById("nextPage").disabled = currentPage >= pages;
+      }
+
+      function renderPage() {
+        var sel = document.getElementById("methodSelect");
+        sel.innerHTML = "";
+        var placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = App.t("chooseProperMethod");
+        sel.appendChild(placeholder);
+        App.sortedEntries(App.countBy(rows, "proper_name_method")).forEach(function (entry) {
+          var opt = document.createElement("option");
+          opt.value = entry[0];
+          opt.textContent = entry[0] + " (" + entry[1] + ")";
+          sel.appendChild(opt);
+        });
+        sel.value = method;
+        renderFilters();
+        renderExamples();
+      }
+
+      document.getElementById("methodSelect").addEventListener("change", function (e) {
+        method = e.target.value;
+        currentPage = 1;
+        renderFilters();
+        syncUrl();
+        renderExamples();
+      });
+
+      document.getElementById("pageSize").addEventListener("change", function (e) {
+        pageSize = e.target.value;
+        currentPage = 1;
+        renderExamples();
+      });
+      document.getElementById("clearFilters").addEventListener("click", function () {
+        method = "";
+        currentPage = 1;
+        ["naming_direction", "phonetic_basis", "semantic_adjustment"].forEach(function (key) {
+          App.state.filters[key] = [];
+        });
+        document.getElementById("methodSelect").value = "";
+        renderFilters();
+        syncUrl();
+        renderExamples();
+      });
+      document.getElementById("prevPage").addEventListener("click", function () {
+        currentPage = Math.max(1, currentPage - 1);
+        renderExamples();
+        scrollToExamples();
+      });
+      document.getElementById("nextPage").addEventListener("click", function () {
+        currentPage += 1;
+        renderExamples();
+        scrollToExamples();
+      });
+
+      window.onAppI18n = function () { if (rows.length) renderPage(); };
+      window.onAppRender = function () { if (rows.length) renderPage(); };
+      App.loadData().then(function (data) {
+        rows = data;
+        renderPage();
+      });
+    </script>
+  </body>
+</html>

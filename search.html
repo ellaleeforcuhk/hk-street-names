@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Search · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="search">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="searchTitle"></h1>
+        <p class="tool-caption" data-i18n="searchCaption"></p>
+      </div>
+
+      <form class="search-bar all-entries-search" id="searchForm" role="search">
+        <label class="visually-hidden" for="searchInput" data-i18n="streetNameField"></label>
+        <input id="searchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" />
+        <button type="submit" data-i18n="searchButton"></button>
+        <button class="clear-search" id="clearSearch" type="button" hidden data-i18n="clearSearch"></button>
+      </form>
+
+      <div class="all-entries-toolbar" id="resultsTop">
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <label class="page-size-control">
+          <span data-i18n="rowsPerPage"></span>
+          <select id="pageSize">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="all" data-i18n="all"></option>
+          </select>
+        </label>
+      </div>
+
+      <div class="search-results all-entry-results" id="searchResults" aria-live="polite"></div>
+      <div class="pagination" id="pagination" hidden>
+        <button class="text-button" id="prevPage" type="button" data-i18n="previousPage"></button>
+        <span id="pageInfo"></span>
+        <button class="text-button" id="nextPage" type="button" data-i18n="nextPage"></button>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("search");
+      App.applyI18n();
+
+      var rows = [];
+      var pageSize = "25";
+      var currentPage = 1;
+      var input = document.getElementById("searchInput");
+      input.value = App.state.q;
+
+      function normalizeSearch(value) {
+        return String(value || "")
+          .normalize("NFKC")
+          .toLowerCase()
+          .replace(/[\s\-–—_,.'’"“”‘’()（）]+/g, "");
+      }
+
+      function queryUsesChinese() {
+        return /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(App.state.q);
+      }
+
+      function resultScore(row, query) {
+        var en = normalizeSearch(row.source_text);
+        var zh = normalizeSearch(row.target_text);
+        if (en === query || zh === query) return 0;
+        if (en.indexOf(query) === 0 || zh.indexOf(query) === 0) return 1;
+        return 2;
+      }
+
+      function filteredRows() {
+        var query = normalizeSearch(App.state.q);
+        var found = rows.filter(function (row) {
+          if (!query) return true;
+          return normalizeSearch([
+            row.source_text,
+            row.target_text,
+            row.road_term_en,
+            row.road_term_zh,
+            row.coding_notes,
+          ].join(" ")).indexOf(query) !== -1;
+        });
+        return found.sort(function (a, b) {
+          if (query) {
+            var score = resultScore(a, query) - resultScore(b, query);
+            if (score) return score;
+          }
+          return String(a.source_text || "").localeCompare(String(b.source_text || ""), undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
+        });
+      }
+
+      function appendFact(container, labelKey, value) {
+        if (value === null || value === undefined || value === "") return;
+        if (String(value).trim().toUpperCase() === "N/A") return;
+        var fact = document.createElement("span");
+        fact.className = "entry-fact";
+        var label = document.createElement("span");
+        label.className = "entry-fact-label";
+        label.textContent = App.t(labelKey);
+        var text = document.createElement("span");
+        text.textContent = value;
+        fact.appendChild(label);
+        fact.appendChild(text);
+        container.appendChild(fact);
+      }
+
+      function renderResult(row) {
+        var result = document.createElement("article");
+        result.className = "entry-result" + (row.proper_classified ? "" : " is-unclassified");
+
+        var pair = document.createElement("div");
+        pair.className = "entry-result-head";
+        var en = document.createElement("span");
+        en.className = "result-en";
+        en.textContent = row.source_text || "";
+        var zh = document.createElement("span");
+        zh.className = "result-zh";
+        zh.textContent = row.target_text || "";
+        if (queryUsesChinese()) {
+          pair.appendChild(zh);
+          pair.appendChild(en);
+        } else {
+          pair.appendChild(en);
+          pair.appendChild(zh);
+        }
+        result.appendChild(pair);
+
+        var facts = document.createElement("div");
+        facts.className = "entry-facts";
+        var roadTerm = [row.road_term_en, row.road_term_zh].filter(Boolean).join(" / ");
+        appendFact(facts, "roadTermPairLabel", roadTerm);
+        if (row.proper_classified) {
+          appendFact(facts, "properClassificationLabel", row.category || row.proper_name_method);
+          appendFact(facts, "properMethodLabel", row.proper_name_method);
+          appendFact(facts, "filterNamingDirection", row.naming_direction);
+          appendFact(facts, "filterPhoneticBasis", row.phonetic_basis);
+          appendFact(facts, "filterSemanticAdjustment", row.semantic_adjustment);
+        } else {
+          var unclassified = document.createElement("span");
+          unclassified.className = "entry-unclassified";
+          unclassified.textContent = App.t("unclassifiedEntry");
+          facts.appendChild(unclassified);
+        }
+        result.appendChild(facts);
+
+        if (row.coding_notes) {
+          var note = document.createElement("p");
+          note.className = "entry-note";
+          var noteLabel = document.createElement("span");
+          noteLabel.textContent = App.t("colNote");
+          var noteText = document.createElement("span");
+          noteText.textContent = row.coding_notes;
+          note.appendChild(noteLabel);
+          note.appendChild(noteText);
+          result.appendChild(note);
+        }
+        return result;
+      }
+
+      function render() {
+        var filtered = filteredRows();
+        var box = document.getElementById("searchResults");
+        box.innerHTML = "";
+        document.getElementById("resultCount").textContent = filtered.length + " " + App.t("resultCount");
+        document.getElementById("clearSearch").hidden = !App.state.q;
+
+        var pageCount = pageSize === "all" ? 1 : Math.max(1, Math.ceil(filtered.length / Number(pageSize)));
+        currentPage = Math.min(Math.max(1, currentPage), pageCount);
+        var start = pageSize === "all" ? 0 : (currentPage - 1) * Number(pageSize);
+        var shown = pageSize === "all" ? filtered : filtered.slice(start, start + Number(pageSize));
+        shown.forEach(function (row) {
+          box.appendChild(renderResult(row));
+        });
+
+        if (!filtered.length) {
+          var p = document.createElement("p");
+          p.className = "empty-note";
+          p.textContent = App.t("noData");
+          box.appendChild(p);
+        }
+
+        var pagination = document.getElementById("pagination");
+        pagination.hidden = pageSize === "all" || pageCount <= 1;
+        document.getElementById("pageInfo").textContent = App.t("page") + " " + currentPage + " / " + pageCount;
+        document.getElementById("prevPage").disabled = currentPage <= 1;
+        document.getElementById("nextPage").disabled = currentPage >= pageCount;
+      }
+
+      function scrollToResults() {
+        requestAnimationFrame(function () {
+          document.getElementById("resultsTop").scrollIntoView({ block: "start" });
+        });
+      }
+
+      document.getElementById("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        App.state.q = input.value.trim();
+        currentPage = 1;
+        App.writeQuery();
+        render();
+      });
+      document.getElementById("clearSearch").addEventListener("click", function () {
+        App.state.q = "";
+        input.value = "";
+        currentPage = 1;
+        App.writeQuery();
+        render();
+      });
+      document.getElementById("pageSize").addEventListener("change", function (e) {
+        pageSize = e.target.value;
+        currentPage = 1;
+        render();
+      });
+      document.getElementById("prevPage").addEventListener("click", function () {
+        currentPage = Math.max(1, currentPage - 1);
+        render();
+        scrollToResults();
+      });
+      document.getElementById("nextPage").addEventListener("click", function () {
+        currentPage += 1;
+        render();
+        scrollToResults();
+      });
+
+      window.onAppI18n = function () { render(); };
+      window.onAppRender = function () { render(); };
+      App.loadAllData().then(function (data) {
+        rows = data;
+        render();
+      });
+    </script>
+  </body>
+</html>

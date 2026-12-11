@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Learning report · HK Street Names</title>
+    <meta name="description" content="Learning report for a bilingual corpus explorer of Hong Kong street-name translation." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body class="report-page" data-page="report">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="report-progress" aria-hidden="true"><span data-report-progress></span></div>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="report-shell">
+      <div class="lang-en report-lang">
+        <header class="report-cover">
+          <div class="report-cover__meta"><span>Project dossier</span><span>2026</span></div>
+          <div class="report-cover__grid">
+            <div>
+              <p class="report-kicker">Bilingual corpus study · Hong Kong</p>
+              <h1>Learning Report</h1>
+              <p class="report-cover__deck">A bilingual corpus of 4,557 Hong Kong street-name pairs, examined through road terms and proper names.</p>
+              <div class="report-actions">
+                <a class="report-btn" href="#contents">Read the report</a>
+                <a class="report-link" href="#findings">See the findings</a>
+              </div>
+            </div>
+            <aside class="report-cover__facts" aria-label="Report facts">
+              <div class="report-fact"><span class="report-fact__label">Corpus</span><strong>4,557</strong><span>street-name pairs</span></div>
+              <div class="report-fact"><span class="report-fact__label">Top-six coverage</span><strong>92.9% / 93.0%</strong><span>English / Chinese road terms</span></div>
+              <div class="report-fact"><span class="report-fact__label">Proper-name paths</span><strong>26</strong><span>classification paths</span></div>
+            </aside>
+          </div>
+          <div class="report-cover__foot"><span>Source: Lands Department Road Centreline</span><span>Collected 25 November 2026</span></div>
+        </header>
+
+        <section class="report-findings" id="findings" aria-labelledby="findings-title">
+          <div class="report-findings__head">
+            <div>
+              <span class="report-label">At a glance</span>
+              <h2 id="findings-title">Key findings</h2>
+            </div>
+            <p>Five results that frame the rest of the report.</p>
+          </div>
+          <ol class="report-findings__list">
+            <li><span class="report-findings__num">01</span><div><h3>Road-term translation has a strong core.</h3><p>Six Chinese and six English terms cover about 93% of all road-term occurrences; Street–街, Road–路／道, Lane–里／巷 and Path–徑 are the dominant pairings.</p></div></li>
+            <li><span class="report-findings__num">02</span><div><h3>The mapping is many-to-many.</h3><p>Avenue corresponds to 路, 徑, 大道 and 道; Road covers both 路 and 道. A single term does not have one fixed translation.</p></div></li>
+            <li><span class="report-findings__num">03</span><div><h3>English road terms are more functionally differentiated.</h3><p>The corpus contains 50 English terms but 28 Chinese terms; 街 alone maps to 15 English terms, while the broadest English term maps to six Chinese terms.</p></div></li>
+            <li><span class="report-findings__num">04</span><div><h3>Proper names are predominantly phonetic.</h3><p>3,361 of 4,557 records (73.75%) are classified as Phonetic; Cantonese accounts for about 99.36% of records with a phonetic component.</p></div></li>
+            <li><span class="report-findings__num">05</span><div><h3>Naming direction changes the strategy.</h3><p>In zh-HK → en, 86.45% are purely phonetic; in en → zh-HK, phonetic (43.87%) and semantic (43.06%) are almost equally common, while semantic adjustment remains secondary.</p></div></li>
+          </ol>
+        </section>
+
+        <nav class="report-contents" id="contents" aria-label="Report contents">
+          <div class="report-contents__head"><span class="report-label">Contents</span><span class="report-label">Eight sections</span></div>
+          <ol class="report-contents__list">
+            <li><a href="#origin"><span>01</span>Origin</a></li>
+            <li><a href="#background"><span>02</span>Background</a></li>
+            <li><a href="#gap"><span>03</span>Gap</a></li>
+            <li><a href="#questions"><span>04</span>Questions</a></li>
+            <li><a href="#method"><span>05</span>Method</a></li>
+            <li><a href="#analysis"><span>06</span>Analysis</a></li>
+            <li><a href="#conclusion"><span>07</span>Conclusion</a></li>
+            <li><a href="#reflection"><span>08</span>Reflection</a></li>
+          </ol>
+        </nav>
+
+        <nav class="report-mini-toc" aria-label="Section navigation">
+          <span class="report-mini-toc__label">Jump to</span>
+          <a href="#findings"><span>00</span>Key findings</a>
+          <a href="#origin"><span>01</span>Origin</a>
+          <a href="#background"><span>02</span>Background</a>
+          <a href="#gap"><span>03</span>Gap</a>
+          <a href="#questions"><span>04</span>Questions</a>
+          <a href="#method"><span>05</span>Method</a>
+          <a href="#analysis"><span>06</span>Analysis</a>
+          <a href="#conclusion"><span>07</span>Conclusion</a>
+          <a href="#reflection"><span>08</span>Reflection</a>
+        </nav>
+
+        <details class="report-mobile-toc">
+          <summary>Contents</summary>
+          <nav aria-label="Section navigation">
+            <a href="#findings"><span>00</span>Key findings</a>
+            <a href="#origin"><span>01</span>Origin</a>
+            <a href="#background"><span>02</span>Background</a>
+            <a href="#gap"><span>03</span>Gap</a>
+            <a href="#questions"><span>04</span>Questions</a>
+            <a href="#method"><span>05</span>Method</a>
+            <a href="#analysis"><span>06</span>Analysis</a>
+            <a href="#conclusion"><span>07</span>Conclusion</a>
+            <a href="#reflection"><span>08</span>Reflection</a>
+          </nav>
+        </details>
+
+        <article class="report-article">
+
+          <section class="report-section" id="origin">
+            <h2>Origin</h2>
+            <p>My interest in this topic began with a specific observation during the project’s early stages; I had no prior research plan for the topic. While travelling on the MTR, I encountered a social-media post that juxtaposed two street signs at the same junction, less than five metres apart: “Hoi Pa Street 海壩街” and “Kai Chi Close 啟志街”. The post asked why two streets that both correspond to the Chinese word 街 (“street”) are rendered in English as Street and Close respectively. This apparent inconsistency prompted me to examine how Hong Kong’s bilingual street names are formed. Subsequent discussions of unusual bilingual names on Xiaohongshu reinforced my curiosity and led me to focus the project on English–Chinese street naming in Hong Kong. The topic also offered an opportunity to strengthen my Cantonese and to develop a deeper understanding of Hong Kong’s cultural and historical context. As an inclusive and historically layered city, Hong Kong seemed an appropriate setting for this inquiry, and I expected the project to contribute to my sense of belonging there. A further practical consideration was the availability of open government data: the Hong Kong government’s open data platform substantially reduced the cost of obtaining a suitable corpus.</p>
+          </section>
+
+          <section class="report-section" id="background">
+            <h2>Background</h2>
+            <p>Public interest in Hong Kong street naming is evident, but it tends to take the form of isolated observations: some commentators question particular naming decisions, while others highlight unusual bilingual pairs. Such discussions are largely anecdotal and rarely examine the naming system as a whole. This project therefore began from the need for a more systematic account. I constructed a website that brings together English–Chinese street-name pairs, analyses how those pairs are translated, and presents the results through data and visualisation. The aim is to offer an initial, corpus-based overview of bilingual street naming in Hong Kong from a translation-studies perspective.</p>
+          </section>
+
+          <section class="report-section" id="gap">
+            <h2>Gap</h2>
+            <p>Existing street-name lists and maps generally treat each bilingual pair as a single unit. They seldom distinguish the generic road term (for example, Street, Road or Lane) from the proper name (for example, Hoi Pa or Kai Chi), although the two components raise distinct translation questions. Public discussion likewise concentrates on individual examples and rarely examines recurring patterns, and there is little accessible, systematic comparison of road-term and proper-name translation across a large corpus. This project addresses that gap by separating the two components and analysing each at scale.</p>
+          </section>
+
+          <section class="report-section" id="questions">
+            <h2>Questions</h2>
+            <p>The project is guided by four broad questions: how many translation strategies are represented in Hong Kong’s bilingual street names; which strategy predominates; why particular strategies are selected; and what cultural meanings these choices encode. These questions are examined at two more specific levels. First, how do English and Chinese road terms correspond? Second, which strategies—phonetic, semantic, hybrid or substitution—underlie the proper names observed in the corpus?</p>
+          </section>
+
+          <section class="report-section" id="method">
+            <h2>Method</h2>
+            <p>The corpus is derived from the Road Centreline dataset published on the HK Open Data Portal (<a href="https://data.gov.hk/">data.gov.hk</a>). After downloading the dataset, I used QGIS to convert it into a tabular text format. Each street name was then divided into a proper name and a road term. For road terms, AI was used to assist in identifying the English and Chinese generic terms in each entry; the results were checked and then classified. For proper names, I coded the naming direction (Chinese to English or English to Chinese), the naming method (for example, phonetic or semantic), and the finer subcategories within each method. Where the origin of a name could be established, I added a note. Such annotations cover only a small proportion of the corpus: with more than four thousand entries, comprehensive annotation was not feasible within the available timeframe, and further notes may be added later. For the same reason, the proper-name classification could not rely on AI alone. Some phonetic forms are difficult to identify automatically, and some entries employ more than one strategy, which produced inconsistent AI output. This stage accounted for approximately half of the project’s total workload, as each entry was reviewed manually to reduce error before publication. Some errors are nevertheless likely to remain.</p>
+            <h3>Codebook calibration and manual check</h3>
+            <p>The codebook was fixed at three base categories and seven combination labels before full coding. A 25-entry calibration set confirmed the category boundaries, and a fixed 50-entry sample was checked manually against the same rules. Every entry was manually checked, and the final workbook records all 4,557 entries as human_checked = Yes.</p>
+            <p><strong>26 November 2026.</strong> Codebook version 1.0: three base categories, seven combination labels in a fixed order, definitions, decision rules and boundary cases; the 25-entry calibration confirmed that the scheme could be applied consistently.</p>
+            <p><strong>3 December 2026.</strong> Final application: the same scheme was applied to all 4,557 records; every entry was manually checked; the 50-entry manual check was completed; no category definitions were changed after the codebook was fixed.</p>
+            <p>The detailed version log is on the <a href="codebook.html">Codebook page</a>.</p>
+            <p>The website organises the street-name material into three principal areas. The “All entries” section allows users to search by a complete street name or by keyword and to view all translation information associated with each entry. The Road Terms and Proper Names sections provide more specialised access. Each contains a Search tool, through which users can select a classified road term or proper-name category from a dropdown menu and view the corresponding English or Chinese forms, and a Visualization section, which presents the overall patterns and supports the analysis. Project Resources provides an overview of the project and its data.</p>
+          </section>
+
+          <section class="report-section" id="analysis">
+            <h2>Analysis</h2>
+            <p>The analysis below draws on the eight charts that follow. All six road-term charts and both proper-name charts are based on the same 4,557 bilingual street-name records.</p>
+            <p class="report-figure-note">Figures 5 and 6 can be expanded in place; their interactive pages offer the full view.</p>
+
+            <h3>Road terms</h3>
+            <p>Together, the six charts show that English and Chinese road terms usually follow clear patterns, but the patterns are not one-to-one. Most names use a small number of common terms. The word cloud shows that 街 (1,650), 路 (967), 道 (682), 里 (404), 徑 (327) and 巷 (206) make up 93.0% of all Chinese road-term occurrences. On the English side, Street (1,614), Road (1,586), Lane (617), Path (239), Avenue (111) and Drive (68) make up 92.9%. The rankings look similar, but the individual counts do not match exactly. This is the first sign that the two languages divide road types in different ways.</p>
+            <figure class="report-figure">
+              <a href="road-wordcloud.html"><img src="assets/img/chart-road-wordcloud.png" alt="Word cloud of the most frequent Chinese road terms." /></a>
+              <figcaption>Figure 1. Word cloud of the most frequent Chinese road terms (top 30). <a href="road-wordcloud.html">Open interactive chart →</a></figcaption>
+            </figure>
+
+            <p>The treemap and chord chart show that most Chinese terms have one common English translation, followed by a few regular alternatives. For example, Street is used for 1,612 of the 1,650 instances of 街 (97.7%), Road for 916 of the 967 instances of 路 (94.7%), and Lane for 392 of the 404 instances of 里 (97.0%) and 203 of the 206 instances of 巷 (98.5%). These are strong, recurring patterns. Other terms are less predictable: 徑 is translated mainly as Path (223 out of 327, or 68.2%), but also as Drive (46), Avenue (27) and Lane (9). 大道 is split mainly between Avenue (27 out of 51) and Boulevard (14 out of 51). The charts therefore show a dominant choice plus other choices that recur often enough to be part of the naming system.</p>
+            <figure class="report-figure">
+              <a href="road-treemap.html"><img src="assets/img/chart-road-treemap.png" alt="Treemap of Chinese road terms and their English counterparts." /></a>
+              <figcaption>Figure 2. Treemap of Chinese road terms and their English counterparts. <a href="road-treemap.html">Open interactive chart →</a></figcaption>
+            </figure>
+            <figure class="report-figure">
+              <a href="road-chord.html"><img src="assets/img/chart-road-chord.png" alt="Chord diagram of English–Chinese road-term links." /></a>
+              <figcaption>Figure 3. Chord diagram of English–Chinese road-term links. <a href="road-chord.html">Open interactive chart →</a></figcaption>
+            </figure>
+
+            <p>The network, Sankey and sunburst charts show how these choices overlap. Road connects to 路 (916), 道 (623), 公路 (41) and 大道 (5), while Lane connects mainly to 里 (392) and 巷 (203). Avenue is especially broad: it corresponds to 路 (29), 徑 (27), 大道 (27) and 道 (25). As a result, one English term can cover several Chinese categories, but the Chinese terms do not produce one fixed English term when read in the opposite direction. The same point appears in the Sankey and sunburst paths from English to Chinese and then to other English candidates. For instance, Road can lead to 路 or 道, and those Chinese terms are also linked to Avenue, Drive or Highway elsewhere in the data. The chord chart shows that these connections often have high counts, so they are part of the main structure.</p>
+            <figure class="report-figure">
+              <a href="road-network.html"><img src="assets/img/chart-road-network.png" alt="Network of road terms connected through shared street names." /></a>
+              <figcaption>Figure 4. Network of road terms connected through shared street names. <a href="road-network.html">Open interactive chart →</a></figcaption>
+            </figure>
+            <figure class="report-figure report-figure--collapsible" data-collapsible>
+              <button class="report-figure__toggle" type="button" data-figure-toggle aria-expanded="false" data-label-expand="Show full figure" data-label-collapse="Collapse figure">Show full figure</button>
+              <div class="report-figure__frame">
+                <a href="road-sankey.html"><img src="assets/img/chart-road-sankey.png" alt="Sankey flow from English road terms to Chinese road terms." /></a>
+              </div>
+              <figcaption>Figure 5. Sankey flow from English road terms to Chinese road terms. <a href="road-sankey.html">Open interactive chart →</a></figcaption>
+            </figure>
+            <figure class="report-figure report-figure--collapsible" data-collapsible>
+              <button class="report-figure__toggle" type="button" data-figure-toggle aria-expanded="false" data-label-expand="Show full figure" data-label-collapse="Collapse figure">Show full figure</button>
+              <div class="report-figure__frame">
+                <a href="road-sunburst.html"><img src="assets/img/chart-road-sunburst.png" alt="Sunburst hierarchy of road-term correspondences." /></a>
+              </div>
+              <figcaption>Figure 6. Sunburst hierarchy of road-term correspondences. <a href="road-sunburst.html">Open interactive chart →</a></figcaption>
+            </figure>
+
+            <p>The network and chord views point to a further asymmetry in functional granularity. The current coding contains 50 distinct English road terms but only 28 distinct Chinese terms (49 and 27 if N/A is excluded), and English has a larger set of low-frequency terms: 12 English terms occur only once, compared with five Chinese terms. The asymmetry is clearest when Chinese is read as the starting point. 街, the most frequent Chinese term, corresponds to 15 different English terms—with Street dominant (1,612) and smaller alternatives such as Lane (11), Circuit (6) and Crescent (3)—whereas the broadest English term corresponds to at most six Chinese terms. Chinese terms such as 街, 道, 路 and 徑 therefore tend to function as broad generic categories, while English draws on a larger set of more specific terms to distinguish road type, form or function. The core remains similarly concentrated—the top six terms cover 92.9% of English and 93.0% of Chinese occurrences—so the difference lies mainly in the greater differentiation of low-frequency English terms; the dominant pairings remain similar.</p>
+            <p>The combined result is that Hong Kong road-term translation in this dataset follows familiar default pairings, such as Street—街, Road—路／道, Lane—里／巷 and Path—徑, but the boundaries between categories are not fixed. This means a translator cannot simply replace each word with its most frequent counterpart without considering the type of road and the established bilingual name. The main patterns also hold under a stricter count: the ten most frequent English terms cover 95.7% of the records, and keeping only pairs that occur at least three times still retains 98.4% of the data.</p>
+            <p>These findings are limited to road terms in the government-sourced dataset. The six charts together give a clear answer: road-term translation is highly patterned, but it is a many-to-many system with a strong core and a set of acceptable secondary choices.</p>
+
+            <h3>Proper names</h3>
+            <p>The category overview presents four separate counts for the 4,557 proper-name records: translation method, naming direction, phonetic basis and semantic adjustment. Phonetic translation is clearly the dominant method. Of all records, 3,361 (73.75%) are classified as Phonetic, followed by Phonetic+Semantic with 511 (11.21%), Semantic with 430 (9.44%) and Substitution with 123 (2.70%). The remaining combinations are much smaller: Substitution+Semantic accounts for 112 records, Substitution+Phonetic for 17, and Substitution+Phonetic+Semantic for only three. These figures show that proper-name translation is centred on sound-based transfer; meaning-based translation is secondary, although several mixed strategies also recur.</p>
+            <figure class="report-figure">
+              <a href="proper-overview.html"><img src="assets/img/chart-proper-overview.png" alt="Proper-name category overview: method, naming direction, phonetic basis and semantic adjustment." /></a>
+              <figcaption>Figure 7. Proper-name category overview: method, naming direction, phonetic basis and semantic adjustment. <a href="proper-overview.html">Open interactive chart →</a></figcaption>
+            </figure>
+
+            <p>The naming-direction counts suggest an important condition behind this pattern. Most records are classified as zh-HK → en (3,387; 74.33%), while 987 (21.66%) move from en → zh-HK and 183 (4.02%) have no clear direction. The overall total therefore reflects the dominance of Chinese-origin names, but it does not show whether the two directions use the same strategies. The Sankey chart addresses this question by connecting naming direction, translation method, phonetic basis and semantic adjustment. All 4,557 records produce only 26 distinct paths, and the four most frequent paths cover 90.41% of the data. The largest single path is zh-HK → en → Phonetic → Cantonese → N/A, with 2,907 records (63.79%); the second is zh-HK → en → Phonetic+Semantic → Cantonese → None, with 457 records (10.03%). This concentration shows that most proper names are handled through Cantonese phonetic transfer when they move from Chinese into English.</p>
+            <figure class="report-figure">
+              <a href="proper-paths.html"><img src="assets/img/chart-proper-paths.png" alt="Sankey of proper-name classification paths." /></a>
+              <figcaption>Figure 8. Sankey of proper-name classification paths (4,557 records, 26 paths). <a href="proper-paths.html">Open interactive chart →</a></figcaption>
+            </figure>
+
+            <p>The direction comparison is the strongest finding in the two charts. Within the zh-HK → en records, 2,928 of 3,387 (86.45%) are purely phonetic and 459 (13.55%) combine phonetic and semantic translation. No pure Semantic or Substitution category appears in this direction. By contrast, the 987 en → zh-HK records are split much more evenly: 433 (43.87%) are Phonetic and 425 (43.06%) are Semantic, with 77 (7.80%) containing Substitution and 52 (5.27%) Phonetic+Semantic. Examples support this distinction. A Kung Kok Shan Road／亞公角山路 and Apliu Street／鴨寮街 are classified as Cantonese phonetic transfer in the zh-HK → en direction, while Aberdeen Street／鴨巴甸街 represents phonetic transfer in the opposite direction. Airport Road／機場路 and Administration Road／行政路 illustrate Semantic translation from English into Chinese. The coded examples therefore show that naming direction changes the preferred translation method: Chinese-origin names are overwhelmingly phonetically transferred, whereas English-origin names divide between sound and meaning.</p>
+
+            <p>The phonetic-basis counts reinforce this result. Cantonese is listed for 3,867 records, while Mandarin appears only 13 times, Hakka nine times and Hokkien twice, with one mixed Hakka+Cantonese case. Among all 3,892 records containing a phonetic component, Cantonese therefore accounts for approximately 99.36%. This makes Cantonese pronunciation, rather than Mandarin pinyin, the clear basis of phonetic street-name translation in the dataset.</p>
+
+            <p>The Sankey chart also shows that semantic adjustment is a secondary phenomenon. Across the corpus, 3,501 records are marked N/A and 949 as None, leaving only 107 records with paraphrase, addition, omission or a combination. Within the 425 en → zh-HK Semantic records, 326 have no additional adjustment, while 57 are paraphrased, 23 add information and 18 omit it. Dawn Drive／朝暉路 provides a paraphrase example, Dragon Road／皇龍道 adds the meaning “imperial”, and Prince Edward Road East／太子道東 omits the name “Edward”. Cotton Tree Drive／紅棉路 both adds “red” and omits “tree”. These are relatively few cases, but they show that semantic translation can involve local adaptation rather than simple word-for-word transfer.</p>
+
+            <p>Taken together, the two charts show that proper-name translation is not governed by one fixed strategy. Phonetic translation is the overall default, but naming direction explains much of the variation: zh-HK → en is strongly dominated by Cantonese phonetic transfer, while en → zh-HK allows nearly equal use of Phonetic and Semantic translation. This finding also distinguishes proper names from road terms. Road-term correspondence depends heavily on established category pairings, whereas proper-name translation is primarily sound-based in one direction and substantially meaning-based in the other.</p>
+          </section>
+
+          <section class="report-section" id="conclusion">
+            <h2>Conclusion</h2>
+            <p>Hong Kong street-name translation can be described as a two-tier system. Road terms rely primarily on conventional category pairings, whereas proper names rely more heavily on phonetic transliteration. Within the road-term layer, English also uses a larger and more differentiated inventory than Chinese, especially among low-frequency terms, although the dominant pairings remain similarly concentrated in both languages. The project’s contribution is both analytical and practical: it establishes these distinctions and delivers a working bilingual corpus explorer, comprising a searchable dataset of 4,557 street-name pairs, separate tools for road terms and proper names, and linked visualisations that make the patterns observable. The findings indicate that the two layers of a street name cannot be translated according to a single, uniform procedure.</p>
+          </section>
+
+          <section class="report-section" id="reflection">
+            <h2>Reflection</h2>
+            <p>The project provided a complete, end-to-end experience of data retrieval, classification and website design under AI assistance. The course introduced the relevant methods and workflows, and the project allowed me to apply them independently. A central outcome was learning to use AI as a research and production tool: without writing code myself, I was able to process a large dataset and design a website, which allowed me to concentrate more of my time and attention on translation itself. AI assistance also made the final output more comprehensive, visual and systematic, which increased both the efficiency and the value of the work. My undergraduate training had focused mainly on textual analysis, and interdisciplinary work within the humanities had offered few opportunities to engage with methods from science and engineering. This project therefore provided a valuable opportunity to combine my disciplinary knowledge with a widely used technology, and the experience was both novel and rewarding. The course has reinforced my confidence in the knowledge and skills I have acquired, and I expect them to remain relevant in future work.</p>
+            <p>The project also presented significant difficulties. In class, the teacher’s guidance made many operations straightforward; working independently from the beginning was considerably more challenging. When I first located the dataset, for example, the downloaded file could not be processed directly, and I required AI assistance to convert its format. The most demanding stage was classification. Determining an appropriate analytical perspective and coding scheme took considerable time, and even after the scheme had been specified, AI output was not consistently accurate. I therefore reviewed every entry manually. With more than four thousand entries, maintaining consistency was difficult, and I cannot guarantee that every classification is correct; I will continue to monitor the analysis and revise errors where they are identified. Complex or infrequent categories were particularly difficult for AI to handle, and ensuring accuracy required human intervention and review. Website design raised a further set of issues. AI produced an initial interface, but many details required direct human inspection and instruction, including returning to the top of the page after pagination, adjusting font sizes and colours, and coordinating edits across multiple pages. Because these details directly affect the user experience, they were treated as an integral part of the work.</p>
+            <p>If I were to undertake the project again, I would define the codebook and coding categories before beginning data analysis, limit the number of categories to a set that could be applied consistently, and establish simple count checks from the outset—for example, comparing chart totals with table totals. I would also review the corpus in batches and maintain a brief decision log, so that later revisions would not require re-reading the entire dataset.</p>
+            <p>AI was effective for labour-intensive and generative tasks: converting files, producing code, drafting the website and generating charts from a defined scheme. It was less reliable in judging complex, rare or multi-strategy cases, and it did not independently identify many interface details. Ensuring the accuracy of the data therefore required sustained human review. Despite these challenges, the project was a rewarding undertaking and, as the Final Project Brief encourages, an opportunity to “HAVE FUN”.</p>
+          </section>
+        </article>
+
+        <footer class="report-colophon">
+          <div><span class="report-label">End of report</span><p>Learning Report · HK Street Names</p></div>
+          <a class="report-link" href="#main">Back to top ↑</a>
+        </footer>
+      </div>
+
+      <div class="lang-zh report-lang">
+        <header class="report-cover">
+          <div class="report-cover__meta"><span>專案檔案</span><span>2026</span></div>
+          <div class="report-cover__grid">
+            <div>
+              <p class="report-kicker">香港中英街道名稱 · 語料研究</p>
+              <h1>學習報告</h1>
+              <p class="report-cover__deck">以 4,557 筆香港中英街道名稱配對為語料，分別考察道路通名與專名。</p>
+              <div class="report-actions">
+                <a class="report-btn" href="#contents-zh">閱讀報告</a>
+                <a class="report-link" href="#findings-zh">查看主要發現</a>
+              </div>
+            </div>
+            <aside class="report-cover__facts" aria-label="報告資料">
+              <div class="report-fact"><span class="report-fact__label">語料</span><strong>4,557</strong><span>筆街道名稱配對</span></div>
+              <div class="report-fact"><span class="report-fact__label">前六名覆蓋率</span><strong>92.9% / 93.0%</strong><span>英文 / 中文道路通名</span></div>
+              <div class="report-fact"><span class="report-fact__label">專名分類路徑</span><strong>26</strong><span>條路徑</span></div>
+            </aside>
+          </div>
+          <div class="report-cover__foot"><span>資料來源：地政總署道路中心線</span><span>收集日期：2026 年 11 月 25 日</span></div>
+        </header>
+
+        <section class="report-findings" id="findings-zh" aria-labelledby="findings-title-zh">
+          <div class="report-findings__head">
+            <div>
+              <span class="report-label">摘要</span>
+              <h2 id="findings-title-zh">主要發現</h2>
+            </div>
+            <p>以下五項發現構成其後分析的框架。</p>
+          </div>
+          <ol class="report-findings__list">
+            <li><span class="report-findings__num">01</span><div><h3>道路通名具有穩定的核心配對。</h3><p>最常見的六個中英文通名各覆蓋約 93% 的通名出現次數；Street–街、Road–路／道、Lane–里／巷、Path–徑 是主要配對。</p></div></li>
+            <li><span class="report-findings__num">02</span><div><h3>通名對應呈多對多關係。</h3><p>Avenue 可對應路、徑、大道與道；Road 同時覆蓋路與道。同一個通名並沒有固定唯一的譯法。</p></div></li>
+            <li><span class="report-findings__num">03</span><div><h3>英文通名的功能區分較中文更細。</h3><p>語料包含 50 個英文通名，中文僅 28 個；「街」單獨對應 15 個英文通名，而對應中文最多的英文通名也只對應 6 個。</p></div></li>
+            <li><span class="report-findings__num">04</span><div><h3>專名以音譯為主，粵語是主要語音依據。</h3><p>4,557 筆記錄中有 3,361 筆（73.75%）屬於音譯；在含語音成分的記錄中，粵語約佔 99.36%。</p></div></li>
+            <li><span class="report-findings__num">05</span><div><h3>命名方向會改變翻譯策略。</h3><p>zh-HK → en 中，86.45% 為純音譯；en → zh-HK 中，音譯（43.87%）與意譯（43.06%）幾乎平分，語意調整則屬於次要現象。</p></div></li>
+          </ol>
+        </section>
+
+        <nav class="report-contents" id="contents-zh" aria-label="報告目錄">
+          <div class="report-contents__head"><span class="report-label">目錄</span><span class="report-label">共八節</span></div>
+          <ol class="report-contents__list">
+            <li><a href="#origin-zh"><span>01</span>起源</a></li>
+            <li><a href="#background-zh"><span>02</span>背景</a></li>
+            <li><a href="#gap-zh"><span>03</span>缺口</a></li>
+            <li><a href="#questions-zh"><span>04</span>問題</a></li>
+            <li><a href="#method-zh"><span>05</span>方法</a></li>
+            <li><a href="#analysis-zh"><span>06</span>分析</a></li>
+            <li><a href="#conclusion-zh"><span>07</span>結論</a></li>
+            <li><a href="#reflection-zh"><span>08</span>反思</a></li>
+          </ol>
+        </nav>
+
+        <nav class="report-mini-toc" aria-label="章節導覽">
+          <span class="report-mini-toc__label">跳至</span>
+          <a href="#findings-zh"><span>00</span>主要發現</a>
+          <a href="#origin-zh"><span>01</span>起源</a>
+          <a href="#background-zh"><span>02</span>背景</a>
+          <a href="#gap-zh"><span>03</span>缺口</a>
+          <a href="#questions-zh"><span>04</span>問題</a>
+          <a href="#method-zh"><span>05</span>方法</a>
+          <a href="#analysis-zh"><span>06</span>分析</a>
+          <a href="#conclusion-zh"><span>07</span>結論</a>
+          <a href="#reflection-zh"><span>08</span>反思</a>
+        </nav>
+
+        <details class="report-mobile-toc">
+          <summary>目錄</summary>
+          <nav aria-label="章節導覽">
+            <a href="#findings-zh"><span>00</span>主要發現</a>
+            <a href="#origin-zh"><span>01</span>起源</a>
+            <a href="#background-zh"><span>02</span>背景</a>
+            <a href="#gap-zh"><span>03</span>缺口</a>
+            <a href="#questions-zh"><span>04</span>問題</a>
+            <a href="#method-zh"><span>05</span>方法</a>
+            <a href="#analysis-zh"><span>06</span>分析</a>
+            <a href="#conclusion-zh"><span>07</span>結論</a>
+            <a href="#reflection-zh"><span>08</span>反思</a>
+          </nav>
+        </details>
+
+        <article class="report-article">
+
+          <section class="report-section" id="origin-zh">
+            <h2>起源</h2>
+            <p>本研究最初的選題並非現在這一題目，而是源於一次具體的觀察。一次在港鐵瀏覽 Threads 時，我看到一則帖子，並列展示同一路口、相距不足五米的兩塊路牌：「Hoi Pa Street 海壩街」與「Kai Chi Close 啟志街」。貼文作者提出：兩個名稱在中文裡同樣對應「街」，為何英文分別使用 Street 與 Close？這一問題引發了我對香港中英路名命名方式的興趣。其後，我在小紅書上看到關於香港特殊中英路名的討論，遂決定將研究範圍集中於香港路名的中英文對應。此選題亦有助於我學習粵語，並更深入地理解香港的文化與歷史。香港是一座包容且歷史豐富的城市，我希望完成本項目後，能對此地產生更強的歸屬感。另一個實際考量是，香港政府建立了開放的數據平台，大幅降低了數據獲取的難度。</p>
+          </section>
+
+          <section class="report-section" id="background-zh">
+            <h2>背景</h2>
+            <p>公眾對香港路名的命名一直抱有一定興趣：有人對某些命名決定感到疑惑，也有人認為部分中英配對頗為特殊。然而，相關討論多集中於個別例子，較少將命名方式視為一個整體系統。因此，本研究旨在建立較為系統的整理。為此，我建立了這個網站，收集中英對照路名，分析其翻譯方式，並以數據和圖表呈現結果，期望從翻譯角度提供一個基於語料的初步整體認識。</p>
+          </section>
+
+          <section class="report-section" id="gap-zh">
+            <h2>缺口</h2>
+            <p>現有的街道名單與地圖通常將每個中英配對視為一個整體，較少區分「道路通名」（例如 Street、Road、Lane）與「專名」（例如 Hoi Pa、Kai Chi），然而兩者涉及不同的翻譯問題。網絡討論亦多集中於個別有趣的例子，而非背後反覆出現的規律；目前仍缺乏一個可公開查閱、覆蓋大規模語料的系統比較。本研究正是為填補這一缺口，先將路名拆分為通名與專名，再分別進行分析。</p>
+          </section>
+
+          <section class="report-section" id="questions-zh">
+            <h2>問題</h2>
+            <p>本研究主要嘗試回答四個問題：香港的中英路名包含多少種翻譯方式？哪一種方式最為常見？為何會採用這些翻譯方式？這些選擇背後又承載什麼文化含義？具體而言，本研究從兩個層面展開：第一，中英道路通名如何對應；第二，專名主要透過音譯、意譯、混合還是替代等方式形成。</p>
+          </section>
+
+          <section class="report-section" id="method-zh">
+            <h2>方法</h2>
+            <p>本研究的語料取自香港開放數據平台（<a href="https://data.gov.hk/">data.gov.hk</a>）的 Road Centreline 數據集。下載後，我使用 QGIS 將其轉換為表格形式的文本資料，並將每個路名拆分為專名與道路通名兩部分。在道路通名方面，我先借助 AI 輔助識別每個詞條中的中英文通名，經核對後再進行分類。在專名方面，我標註了命名方向（中到英或英到中）、命名方式（例如音譯、意譯），以及每種方式下更細的類別。對於部分能夠確認命名來源的詞條，我補充了註釋；然而此類註釋僅覆蓋語料的一小部分。由於詞條超過四千筆，在有限時間內難以全面註釋，日後若有時間將繼續補充。基於同一原因，專名分類不能完全依賴 AI：部分音譯形式難以自動識別，部分詞條又同時涉及多種翻譯方式，因而 AI 產出的結果並不一致。此階段約佔項目總工作量的一半；我逐條核對，以盡量減少發佈前的錯誤。儘管如此，仍可能存在未被檢查到的錯誤。</p>
+            <h3>編碼簿校準與人工核對</h3>
+            <p>編碼簿在正式編碼前即確定為三個基礎類別與七個組合標籤。25 筆校準樣本確認了類別邊界；其後以固定抽取的 50 筆樣本依同一套規則人工核對。全部詞條均已人工核對，最終工作簿將全部 4,557 筆標記為 human_checked = Yes。</p>
+            <p><strong>2026 年 11 月 26 日。</strong> 編碼簿版本 1.0：三個基礎類別、七個按固定順序記錄的組合標籤、定義、判斷規則與邊界案例；25 筆校準確認方案可一致套用。</p>
+            <p><strong>2026 年 12 月 3 日。</strong> 最終應用：同一套方案應用於全部 4,557 筆；全部詞條均已人工核對，並完成 50 筆人工核對；初版確定後未再更改類別定義。</p>
+            <p>詳細版本記錄見 <a href="codebook.html">Codebook 頁面</a>。</p>
+            <p>網站將路名資料組織為三個主要部分。「全部詞條」允許使用者以完整路名或關鍵詞檢索，並查看每個詞條的相關翻譯資訊；Road Terms 與 Proper Names 則提供更具針對性的檢索，各自包含 Search 與 Visualization。使用者可在 Search 中從下拉選單選擇已分類的通名或專名類別，查看對應的中英文翻譯；Visualization 則呈現整體模式，有助於我從整體角度分析翻譯方式。Project Resources 提供項目及其數據的總體說明。</p>
+          </section>
+
+          <section class="report-section" id="analysis-zh">
+            <h2>分析</h2>
+            <p>以下分析基於其後八張圖表。六張道路通名圖與兩張專名圖均使用同一批 4,557 筆中英街道名稱記錄。</p>
+            <p class="report-figure-note">圖 5 與圖 6 可在原位展開；亦可透過「開啟互動圖表」查看完整圖表。</p>
+
+            <h3>道路通名</h3>
+            <p>綜合六張圖表可見，中英道路通名通常呈現清晰規律，但並非一對一對應。大多數名稱僅使用少數幾個常見通名。文字雲顯示，街（1,650）、路（967）、道（682）、里（404）、徑（327）與巷（206）合計佔全部中文通名出現次數的 93.0%。英文方面，Street（1,614）、Road（1,586）、Lane（617）、Path（239）、Avenue（111）與 Drive（68）合計佔 92.9%。兩邊的排名看似相似，但個別數字並不完全對應；這顯示兩種語言對道路類型的劃分方式存在差異。</p>
+            <figure class="report-figure">
+              <a href="road-wordcloud.html"><img src="assets/img/chart-road-wordcloud.png" alt="最常見中文道路通名的文字雲。" /></a>
+              <figcaption>圖 1. 最常見中文道路通名的文字雲（前 30 個）。 <a href="road-wordcloud.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+
+            <p>階層圖與弦圖顯示，大多數中文通名有一個最常見的英文對應，其後還有數個固定替代。例如，街的 1,650 次中有 1,612 次譯作 Street（97.7%），路的 967 次中有 916 次譯作 Road（94.7%），里的 404 次中有 392 次譯作 Lane（97.0%），巷的 206 次中有 203 次譯作 Lane（98.5%）。這些屬於穩定規律，而非孤例。其他通名的對應則較難預測：徑主要譯作 Path（327 次中的 223 次，68.2%），但也譯作 Drive（46）、Avenue（27）與 Lane（9）；大道主要在 Avenue（51 次中的 27 次）與 Boulevard（51 次中的 14 次）之間分配。因此，圖表所呈現的並非單一「正確譯法」與若干「錯誤」，而是一個主導選擇，加上一些出現頻率足以構成命名系統一部分的其他選擇。</p>
+            <figure class="report-figure">
+              <a href="road-treemap.html"><img src="assets/img/chart-road-treemap.png" alt="中文道路通名及其英文對應的階層圖。" /></a>
+              <figcaption>圖 2. 中文道路通名及其英文對應的階層圖。 <a href="road-treemap.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+            <figure class="report-figure">
+              <a href="road-chord.html"><img src="assets/img/chart-road-chord.png" alt="中英道路通名連結的弦圖。" /></a>
+              <figcaption>圖 3. 中英道路通名連結的弦圖。 <a href="road-chord.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+
+            <p>網絡圖、流向圖與放射圖顯示這些選擇如何重疊。Road 連到路（916）、道（623）、公路（41）與大道（5），Lane 則主要連到里（392）與巷（203）。Avenue 的分佈尤其廣泛：它對應路（29）、徑（27）、大道（27）與道（25）。結果顯示，一個英文通名可以對應多個中文類別；反之，中文通名並不會固定產生同一個英文通名。流向圖與放射圖從英文到中文、再到其他英文候選的路徑亦呈現同一現象。例如，Road 可以通向路或道，而這些中文詞在其他資料中也連到 Avenue、Drive 或 Highway。弦圖顯示這些連結的次數通常較高，因此屬於主要結構。</p>
+            <figure class="report-figure">
+              <a href="road-network.html"><img src="assets/img/chart-road-network.png" alt="透過共同街道名稱相連的道路通名網絡。" /></a>
+              <figcaption>圖 4. 透過共同街道名稱相連的道路通名網絡。 <a href="road-network.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+            <figure class="report-figure report-figure--collapsible" data-collapsible>
+              <button class="report-figure__toggle" type="button" data-figure-toggle aria-expanded="false" data-label-expand="展開完整圖表" data-label-collapse="收起圖表">展開完整圖表</button>
+              <div class="report-figure__frame">
+                <a href="road-sankey.html"><img src="assets/img/chart-road-sankey.png" alt="從英文通名流向中文通名的流向圖。" /></a>
+              </div>
+              <figcaption>圖 5. 從英文通名流向中文通名的流向圖。 <a href="road-sankey.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+            <figure class="report-figure report-figure--collapsible" data-collapsible>
+              <button class="report-figure__toggle" type="button" data-figure-toggle aria-expanded="false" data-label-expand="展開完整圖表" data-label-collapse="收起圖表">展開完整圖表</button>
+              <div class="report-figure__frame">
+                <a href="road-sunburst.html"><img src="assets/img/chart-road-sunburst.png" alt="道路通名對應的放射階層圖。" /></a>
+              </div>
+              <figcaption>圖 6. 道路通名對應的放射階層圖。 <a href="road-sunburst.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+
+            <p>網絡圖與弦圖還揭示另一項差異：英文通名對道路功能的區分較中文更為細緻。依現有編碼，語料包含 50 個不同的英文通名，但中文僅有 28 個（若排除 N/A，分別為 49 與 27）；英文的低頻通名數量亦較多，有 12 個英文通名僅出現一次，中文則為 5 個。這種不對稱在從中文檢視英文對應時最為明顯：最常見的中文通名「街」對應 15 個不同的英文通名，其中 Street 佔 1,612 次，其餘包括 Lane（11）、Circuit（6）、Crescent（3）等；而對應中文最多的英文通名，也僅對應 6 個中文通名。換言之，中文的「街」「道」「路」「徑」等通名往往屬於較寬泛的類別，英文則以更多、更細的通名區分道路的類型、形態或功能。不過，兩邊的核心仍然同樣集中：最常見的六個通名分別覆蓋英文 92.9% 與中文 93.0% 的出現次數。因此，差異主要體現在英文低頻通名的區分更細，而非主要配對完全不同。</p>
+            <p>綜合而言，這批資料中的香港道路通名翻譯遵循熟悉的默認配對，例如 Street–街、Road–路／道、Lane–里／巷、Path–徑，但類別邊界並不固定。這意味著譯者不能在不考慮道路類型與既有雙語名稱的情況下，簡單地將每個詞替換為其最常見的對應。主要規律在更嚴格的計數下仍然成立：最常見的十個英文通名覆蓋 95.7% 的記錄；即使只保留出現至少三次的配對，仍保留 98.4% 的資料。</p>
+            <p>這些發現僅限於政府資料集中的道路通名。六張圖表共同給出一個清晰答案：道路通名翻譯高度模式化，但這是一個「多對多」系統，具有很強的核心，也包含一組可接受的次要選擇。</p>
+
+            <h3>專名</h3>
+            <p>類別總覽為 4,557 筆專名記錄提供四組獨立計數：翻譯方式、命名方向、語音依據與語意調整。音譯顯然是主導方式：全部記錄中，3,361 筆（73.75%）被歸為音譯，其次為音譯＋意譯 511 筆（11.21%）、意譯 430 筆（9.44%）與替代 123 筆（2.70%）。其餘組合的數量明顯較少：替代＋意譯 112 筆、替代＋音譯 17 筆、替代＋音譯＋意譯僅 3 筆。這些數字顯示，專名翻譯以聲音為基礎的轉換為中心，而非以意義為基礎的翻譯；不過數種混合策略亦反覆出現。</p>
+            <figure class="report-figure">
+              <a href="proper-overview.html"><img src="assets/img/chart-proper-overview.png" alt="專名類別總覽：翻譯方式、命名方向、語音依據與語意調整。" /></a>
+              <figcaption>圖 7. 專名類別總覽：翻譯方式、命名方向、語音依據與語意調整。 <a href="proper-overview.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+
+            <p>命名方向的計數揭示了此模式背後的重要條件。大多數記錄被歸為 zh-HK → en（3,387 筆，74.33%），987 筆（21.66%）為 en → zh-HK，183 筆（4.02%）沒有清楚方向。因此，總體數字反映了中文來源名稱佔多數，但並不能說明兩個方向是否使用相同策略。流向圖將命名方向、翻譯方式、語音依據與語意調整連結起來，回應了這一問題。全部 4,557 筆記錄僅產生 26 條不同路徑，最常見的四條路徑覆蓋 90.41% 的資料。最大的單一路徑為 zh-HK → en → 音譯 → 粵語 → N/A，共 2,907 筆（63.79%）；第二條為 zh-HK → en → 音譯＋意譯 → 粵語 → None，共 457 筆（10.03%）。這種集中程度顯示，大多數專名在從中文轉為英文時，是透過粵語語音轉換處理的。</p>
+            <figure class="report-figure">
+              <a href="proper-paths.html"><img src="assets/img/chart-proper-paths.png" alt="專名分類流向圖。" /></a>
+              <figcaption>圖 8. 專名分類流向圖（4,557 筆記錄，26 條路徑）。 <a href="proper-paths.html">開啟互動圖表 →</a></figcaption>
+            </figure>
+
+            <p>方向比較是兩張圖中最為關鍵的發現。在 zh-HK → en 記錄中，3,387 筆裡有 2,928 筆（86.45%）為純音譯，459 筆（13.55%）結合音譯與意譯；此方向沒有出現純意譯或純替代。相比之下，987 筆 en → zh-HK 記錄的分佈均勻得多：433 筆（43.87%）為音譯，425 筆（43.06%）為意譯，77 筆（7.80%）含替代，52 筆（5.27%）為音譯＋意譯。語料中的例子支持這一區別：A Kung Kok Shan Road／亞公角山路與 Apliu Street／鴨寮街在 zh-HK → en 方向被歸為粵語音譯，而 Aberdeen Street／鴨巴甸街則代表相反方向的音譯。Airport Road／機場路與 Administration Road／行政路展示從英文到中文的意譯。這些編碼例子表明，命名方向會改變偏好的翻譯方式：中文來源名稱壓倒性地採用音譯，而英文來源名稱則在聲音與意義之間分流。</p>
+
+            <p>語音依據的計數進一步支持此結果。粵語記錄為 3,867 筆，而普通話僅出現 13 次、客家話 9 次、閩南話 2 次，另有 1 筆客家話＋粵語混合。在所有 3,892 筆含語音成分的記錄中，粵語約佔 99.36%。這使粵語發音——而非普通話拼音——成為資料集中街道專名音譯的清晰基礎。</p>
+
+            <p>流向圖亦顯示，語意調整屬於次要現象。整個語料中，3,501 筆標為 N/A，949 筆標為 None，僅 107 筆帶有改寫、增補、省略或組合。在 425 筆 en → zh-HK 意譯記錄中，326 筆沒有額外調整，57 筆改寫，23 筆增補資訊，18 筆省略。Dawn Drive／朝暉路是改寫的例子；Dragon Road／皇龍道增加了「imperial」的意思；Prince Edward Road East／太子道東省略了「Edward」；Cotton Tree Drive／紅棉路既增加「red」又省略「tree」。此類案例相對較少，但顯示意譯可以涉及局部調整，而非簡單的逐字轉換。</p>
+
+            <p>綜合兩張圖，專名翻譯並非由單一固定策略支配。音譯是總體默認，但命名方向解釋了大部分變化：zh-HK → en 強烈由粵語音譯主導，而 en → zh-HK 允許音譯與意譯幾乎平分。這一發現也將專名與道路通名區分開來：道路通名的對應很大程度上取決於既有的類別配對，而專名翻譯在一個方向上以聲音為主，在另一個方向上則有相當程度以意義為主。</p>
+          </section>
+
+          <section class="report-section" id="conclusion-zh">
+            <h2>結論</h2>
+            <p>總體而言，香港街道名稱翻譯可概括為兩個層次：道路通名較為依賴約定俗成的類別配對，專名則較為依賴音譯。在道路通名這一層，英文使用的通名種類亦較中文更多、區分更細，尤其在低頻通名部分；不過兩邊的主要配對仍然同樣集中。本項目不僅確認了上述區別，也建成了可實際使用的雙語語料探索網站：4,557 筆可搜尋的街道名稱配對、分別針對道路通名與專名的工具，以及用以呈現規律的連動視覺化。研究結果表明，路名的這兩個層次不能以同一種方式翻譯。</p>
+          </section>
+
+          <section class="report-section" id="reflection-zh">
+            <h2>反思</h2>
+            <p>本項目使我完整經歷了在 AI 輔助下進行資料搜尋、分類與網站設計的流程。課程所學的方法，這次終於有機會由我獨立完整實踐。其中一項主要收穫，是學會將 AI 作為研究與製作的工具：在無需自行撰寫程式碼的情況下，我仍能處理大量數據並設計網站，從而將更多時間與精力集中於翻譯本身。AI 的輔助亦使最終成果更為完整、直觀且有系統，提升了工作效率。我本科階段的訓練主要集中於文本分析，跨學科研究亦多集中於傳統人文學科，較少有機會接觸理工科方法。本項目讓我首次將所學知識與當下常用的技術結合起來，過程既新穎且具有成就感。經過這門課，我對自身知識與技能更具信心，也相信它們在今後的工作中仍能發揮作用。</p>
+            <p>項目過程中亦遇到不少困難。在課堂上，教師的引導使許多操作相對順暢；然而從零開始獨立實踐時，情況明顯不同。例如，最初找到數據集後，下載的文件無法直接處理，我借助 AI 完成格式轉換後才得以解決。最具挑戰性的仍是數據分類：確定分析角度與分類方式耗費了大量時間；即使將分類方式交由 AI 處理，其輸出仍不完全準確，因此我對所有詞條進行了人工審核。由於詞條超過四千筆，長時間審核容易出現混亂，我無法保證每一項分類都完全正確；若日後發現分析錯誤，我將持續跟進並修正。對於較為複雜或罕見的類別，AI 的處理能力尤其有限，確保準確性仍需人工介入與審核。網站設計亦涉及許多細節：AI 能提供初步介面，但許多問題無法由其自行發現，例如翻頁後返回頁首、字體大小與顏色的調整，以及多個頁面同時修改等，均需由我檢查後再向 AI 提出具體指示。這些細節直接影響使用者體驗，因此至關重要。</p>
+            <p>若重新進行本項目，我會在開始分析數據之前先確定編碼簿與分類類別，將類別數量控制在較易一致套用的範圍內，並從一開始建立簡單的數量核對機制，例如比較圖表總數與表格總數是否一致。我亦會分批檢查語料，並簡要記錄各項決定，以便日後修訂時無需重新閱讀全部資料。</p>
+            <p>AI 適合處理大量重複性或生成性工作，例如轉換檔案、撰寫程式碼、起草網站，以及按照既定方案製作圖表；然而，面對複雜、罕見或同時涉及多種策略的案例時，其判斷可靠性較低，許多介面細節仍需人工發現。因此，數據準確性仍需由人工把關。總體而言，本項目雖有不少困難，但完成後具有相當的滿足感；正如 Final Project 簡報所言，也是一次「HAVE FUN」的機會。</p>
+          </section>
+        </article>
+
+        <footer class="report-colophon">
+          <div><span class="report-label">報告完</span><p>學習報告 · 香港道路名稱</p></div>
+          <a class="report-link" href="#main">返回頁首 ↑</a>
+        </footer>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      document.documentElement.classList.add("js");
+      App.parseQuery();
+      App.renderHeader("report");
+      App.applyI18n();
+
+      document.querySelectorAll("[data-figure-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var figure = button.closest("[data-collapsible]");
+          if (!figure) return;
+          var expanded = figure.classList.toggle("is-expanded");
+          button.setAttribute("aria-expanded", expanded ? "true" : "false");
+          button.textContent = expanded ? button.dataset.labelCollapse : button.dataset.labelExpand;
+        });
+      });
+
+      var miniObserver = null;
+      function setupMiniToc() {
+        if (miniObserver) miniObserver.disconnect();
+        if (!("IntersectionObserver" in window)) return;
+        var links = Array.prototype.slice.call(
+          document.querySelectorAll(".report-mini-toc a, .report-mobile-toc nav a")
+        );
+        var sections = Array.prototype.slice.call(
+          document.querySelectorAll(".report-findings, .report-section")
+        ).filter(function (section) { return section.offsetParent !== null; });
+        miniObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var block = entry.target.closest(".report-lang");
+            links.forEach(function (link) {
+              if (link.closest(".report-lang") === block && link.getAttribute("href") === "#" + entry.target.id) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          });
+        }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+        sections.forEach(function (section) { miniObserver.observe(section); });
+      }
+      window.onAppRender = setupMiniToc;
+      setupMiniToc();
+      document.querySelectorAll(".report-mobile-toc nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          link.closest("details").removeAttribute("open");
+        });
+      });
+
+      (function () {
+        var bar = document.querySelector("[data-report-progress]");
+        if (!bar) return;
+        var ticking = false;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = "scaleX(" + ratio + ")";
+          ticking = false;
+        }
+        window.addEventListener("scroll", function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+      })();
+    </script>
+  </body>
+</html>

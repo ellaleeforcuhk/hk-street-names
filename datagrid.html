@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Data grid · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="grid">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-head grid-head">
+        <h1 data-i18n="gridTitle"></h1>
+        <div class="grid-actions">
+          <label>
+            <span data-i18n="rowsPerPage"></span>
+            <select id="pageSize">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="all" data-i18n="all"></option>
+            </select>
+          </label>
+          <button class="text-button" id="clearFilters" type="button" data-i18n="clearSearch"></button>
+          <button class="text-button" id="exportCsv" type="button" data-i18n="exportCsv"></button>
+        </div>
+      </div>
+      <p class="active-filters" id="activeFilters"></p>
+      <div class="table-wrap">
+        <table class="data-table" id="gridTable">
+          <thead id="gridHead"></thead>
+          <tbody id="gridBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("grid");
+      App.applyI18n();
+
+      var rows = [];
+      var sort = { key: "source_text", dir: 1 };
+      var pageSize = "25";
+      var cols = [
+        ["source_text", "colEnglishName"],
+        ["target_text", "colChineseName"],
+        ["proper_name_method", "colCategory"],
+        ["human_checked", "colChecked"],
+        ["road_term_en", "colRoadTermEn"],
+        ["road_term_zh", "colRoadTermZh"],
+      ];
+
+      function activeFilterText() {
+        var parts = [];
+        App.FILTER_KEYS.forEach(function (k) {
+          if (App.state.filters[k].length) parts.push(k + "=" + App.state.filters[k].join("|"));
+        });
+        return parts.join(" · ");
+      }
+
+      function render() {
+        var filtered = App.filterRows(rows).slice().sort(function (a, b) {
+          var av = a[sort.key] || "";
+          var bv = b[sort.key] || "";
+          return String(av).localeCompare(String(bv), undefined, { numeric: true }) * sort.dir;
+        });
+        var head = document.getElementById("gridHead");
+        head.innerHTML = "";
+        var tr = document.createElement("tr");
+        cols.forEach(function (c) {
+          var th = document.createElement("th");
+          th.textContent = App.t(c[1]);
+          th.addEventListener("click", function () {
+            if (sort.key === c[0]) sort.dir = -sort.dir;
+            else { sort.key = c[0]; sort.dir = 1; }
+            render();
+          });
+          tr.appendChild(th);
+        });
+        head.appendChild(tr);
+
+        var body = document.getElementById("gridBody");
+        body.innerHTML = "";
+        var shown = pageSize === "all" ? filtered : filtered.slice(0, Number(pageSize));
+        if (!shown.length) {
+          var row = document.createElement("tr");
+          var td = document.createElement("td");
+          td.colSpan = cols.length;
+          td.textContent = App.t("noData");
+          row.appendChild(td);
+          body.appendChild(row);
+        } else {
+          shown.forEach(function (r) {
+            var row2 = document.createElement("tr");
+            cols.forEach(function (c) {
+              var td2 = document.createElement("td");
+              td2.textContent = r[c[0]] === null || r[c[0]] === undefined ? "" : r[c[0]];
+              row2.appendChild(td2);
+            });
+            body.appendChild(row2);
+          });
+        }
+        document.getElementById("activeFilters").textContent = activeFilterText();
+      }
+
+      document.getElementById("pageSize").addEventListener("change", function (e) {
+        pageSize = e.target.value;
+        render();
+      });
+      document.getElementById("clearFilters").addEventListener("click", function () {
+        App.FILTER_KEYS.forEach(function (k) { App.state.filters[k] = []; });
+        App.state.q = "";
+        App.writeQuery();
+        render();
+      });
+      document.getElementById("exportCsv").addEventListener("click", function () {
+        App.downloadCsv(App.filterRows(rows), "hk-street-names-500.csv");
+      });
+
+      window.onAppI18n = function () { render(); };
+      window.onAppRender = function () { render(); };
+      App.loadData().then(function (data) { rows = data; render(); });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+# Publish only the static website runtime.
+*
+
+!/.gitignore
+!/.nojekyll
+!/*.html
+!/assets/
+!/assets/**
+!/data/
+!/data/**

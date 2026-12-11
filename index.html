@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="m-enter" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HK Street Names · 香港道路名稱</title>
+    <meta name="description" content="A bilingual corpus explorer for Hong Kong street-name translations." />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main">
+      <section class="hero home-hero" data-enter>
+        <svg class="home-hero-mark" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+          <text x="160" y="274" text-anchor="middle">名</text>
+        </svg>
+        <div class="home-hero-copy">
+          <p class="hero-kicker" data-i18n="homeKicker"></p>
+          <h1 class="hero-title">
+            <span class="hero-en" data-i18n="homeTitleEn"></span>
+            <span class="hero-zh" data-i18n="homeTitleZh"></span>
+          </h1>
+          <p class="hero-lede" data-i18n="homeLede"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="search.html" data-i18n="homeAllEntriesCta"></a>
+            <a class="text-link" href="#explore" data-i18n="homeExploreTitle"></a>
+          </div>
+        </div>
+        <aside class="home-hero-index" data-visual="corpus-index" aria-hidden="true">
+          <p>EN / 繁中</p>
+          <div><span>Road terms</span><span>道路通名</span></div>
+          <div><span>Proper names</span><span>道路專名</span></div>
+          <div><span>All entries</span><span>全部詞條</span></div>
+        </aside>
+      </section>
+
+      <div class="home-body">
+        <section class="home-section" id="explore">
+          <div class="home-section-head">
+            <h2 data-i18n="homeExploreTitle"></h2>
+            <p data-i18n="homeExploreDesc"></p>
+          </div>
+
+          <div class="home-all-search">
+            <div class="home-all-search-copy">
+              <h3 data-i18n="homeAllEntriesTitle"></h3>
+              <p data-i18n="homeAllEntriesDesc"></p>
+            </div>
+            <form class="search-bar home-all-search-form" action="search.html" method="get" role="search">
+              <input id="allEntriesLang" type="hidden" name="lang" value="en" />
+              <label class="visually-hidden" for="allEntriesInput" data-i18n="streetNameField"></label>
+              <input
+                id="allEntriesInput"
+                name="q"
+                type="search"
+                autocomplete="off"
+                data-i18n-placeholder="homeAllEntriesPlaceholder"
+              />
+              <button type="submit" data-i18n="homeAllEntriesCta"></button>
+            </form>
+          </div>
+
+          <div class="home-tracks" data-visual="tool-directory">
+            <section class="home-track track-road">
+              <h3 data-i18n="homeRoadTrackTitle"></h3>
+              <div class="home-track-grid">
+                <a class="tool-card" href="road-search.html">
+                  <svg class="card-diagram" viewBox="0 0 96 40" aria-hidden="true">
+                    <path d="M4 9h37M4 17h26M4 25h31" />
+                    <path d="M58 20h22m-6-6 6 6-6 6" />
+                    <circle cx="82" cy="10" r="5" />
+                  </svg>
+                  <span class="tool-title" data-i18n="homeToolRoadSearchTitle"></span>
+                  <span class="tool-desc" data-i18n="homeToolRoadSearchDesc"></span>
+                  <span class="tool-cta" data-i18n="homeToolRoadSearchCta"></span>
+                </a>
+                <a class="tool-card" href="road-visualizations.html">
+                  <svg class="card-diagram" viewBox="0 0 96 40" aria-hidden="true">
+                    <path d="M6 33V20h10v13zm18 0V10h10v23zm18 0V24h10v9zm18 0V5h10v28z" />
+                    <path d="M6 33h76" />
+                  </svg>
+                  <span class="tool-title" data-i18n="homeToolRoadVizTitle"></span>
+                  <span class="tool-desc" data-i18n="homeToolRoadVizDesc"></span>
+                  <span class="tool-cta" data-i18n="homeToolRoadVizCta"></span>
+                </a>
+              </div>
+            </section>
+
+            <section class="home-track track-proper">
+              <h3 data-i18n="homeProperTrackTitle"></h3>
+              <div class="home-track-grid">
+                <a class="tool-card" href="proper-explore.html">
+                  <svg class="card-diagram" viewBox="0 0 96 40" aria-hidden="true">
+                    <circle cx="14" cy="12" r="6" />
+                    <circle cx="14" cy="29" r="6" />
+                    <circle cx="74" cy="20" r="8" />
+                    <path d="M20 12h30l16 8M20 29h30l16-9" />
+                  </svg>
+                  <span class="tool-title" data-i18n="homeToolProperExploreTitle"></span>
+                  <span class="tool-desc" data-i18n="homeToolProperExploreDesc"></span>
+                  <span class="tool-cta" data-i18n="homeToolProperExploreCta"></span>
+                </a>
+                <a class="tool-card" href="proper-visualizations.html">
+                  <svg class="card-diagram" viewBox="0 0 96 40" aria-hidden="true">
+                    <rect x="6" y="5" width="22" height="13" />
+                    <rect x="34" y="5" width="22" height="13" />
+                    <rect x="6" y="24" width="22" height="11" />
+                    <rect x="34" y="24" width="22" height="11" />
+                    <path d="M64 31V14h14v17M71 31V22h7v9" />
+                  </svg>
+                  <span class="tool-title" data-i18n="homeToolProperVizTitle"></span>
+                  <span class="tool-desc" data-i18n="homeToolProperVizDesc"></span>
+                  <span class="tool-cta" data-i18n="homeToolProperVizCta"></span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="home-section home-project" id="project">
+          <div class="home-section-head">
+            <h2 data-i18n="homeProjectTitle"></h2>
+            <p data-i18n="homeProjectDesc"></p>
+          </div>
+          <div class="home-project-grid">
+            <a class="home-project-card" href="report.html">
+              <svg class="project-diagram" viewBox="0 0 72 40" aria-hidden="true">
+                <path d="M8 5h30v30H8zM14 13h18M14 20h18M14 27h12" />
+                <path d="M44 12h20v23H44zM50 18h8M50 24h8" />
+              </svg>
+              <h3 data-i18n="homeToolReportTitle"></h3>
+              <p data-i18n="homeToolReportDesc"></p>
+              <span class="home-status" data-i18n="homeToolReportCta"></span>
+            </a>
+            <a class="home-project-card" href="ai.html">
+              <svg class="project-diagram" viewBox="0 0 72 40" aria-hidden="true">
+                <path d="M8 5h30v30H8zM14 13h18M14 20h18M14 27h12" />
+                <circle cx="55" cy="27" r="9" />
+                <path d="M51 27l3 3 6-7" />
+              </svg>
+              <h3 data-i18n="homeToolAITitle"></h3>
+              <p data-i18n="homeToolAIDesc"></p>
+              <span class="home-status" data-i18n="homeToolAICta"></span>
+            </a>
+            <a class="home-project-card" href="codebook.html">
+              <svg class="project-diagram" viewBox="0 0 72 40" aria-hidden="true">
+                <path d="M8 34V23h10v11zm17 0V13h10v21zm17 0V6h10v28z" />
+                <path d="M8 34h44" />
+                <path d="M60 12h6M60 20h6M60 28h6" />
+              </svg>
+              <h3 data-i18n="homeStatisticsTitle"></h3>
+              <p data-i18n="homeStatisticsDesc"></p>
+              <span class="home-status" data-i18n="openCodebook"></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      App.renderHeader("home");
+      var allEntriesLang = document.getElementById("allEntriesLang");
+      function syncAllEntriesLanguage() {
+        allEntriesLang.value = App.state.lang;
+      }
+      window.onAppI18n = syncAllEntriesLanguage;
+      syncAllEntriesLanguage();
+      App.applyI18n();
+    </script>
+  </body>
+</html>

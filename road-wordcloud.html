@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Road-term word cloud · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="road-wordcloud">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="wordCloud"></h1>
+        <p class="tool-caption" data-i18n="vizWordcloudCaption"></p>
+      </div>
+      <div class="mode-switch" id="directionSwitch">
+        <button type="button" data-mode="zh" data-i18n="directionZh"></button>
+        <button type="button" data-mode="en" data-i18n="directionEn"></button>
+      </div>
+      <div class="chart-controls">
+        <label><span data-i18n="topTerms"></span><select id="topN"><option value="30">30</option><option value="60" selected>60</option><option value="all">All</option></select></label>
+      </div>
+      <div class="chart-body chart-body-large" id="chart"></div>
+    </main>
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script src="assets/js/charts.js"></script>
+    <script>
+      App.parseQuery();
+      if (!new URLSearchParams(window.location.search).get("mode")) App.state.mode = "zh";
+      App.renderHeader("road-wordcloud");
+      App.applyI18n();
+      var rows = [];
+      function render() {
+        document.querySelectorAll("#directionSwitch button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-mode") === App.state.mode ? "true" : "false");
+        });
+        var topN = document.getElementById("topN").value;
+        var key = App.state.mode === "zh" ? "road_term_zh" : "road_term_en";
+        Charts.wordcloud(document.getElementById("chart"), rows, {
+          key: key,
+          topN: topN === "all" ? topN : Number(topN),
+          onPick: function (d) {
+            var p = new URLSearchParams();
+            p.set("mode", App.state.mode);
+            p.set("term", d.term);
+            window.location.href = "road-search.html?" + p.toString();
+          },
+        });
+      }
+      document.getElementById("directionSwitch").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        App.state.mode = btn.getAttribute("data-mode");
+        render();
+      });
+      document.getElementById("topN").addEventListener("change", render);
+      window.onAppRender = render;
+      App.loadData().then(function (data) { rows = data; render(); });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Road-term search · HK Street Names</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261211" />
+  </head>
+  <body data-page="road-search">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-head" id="siteHeader"></header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-head">
+        <h1 data-i18n="roadSearch"></h1>
+        <p class="tool-caption" data-i18n="roadTermsCaption"></p>
+      </div>
+      <div class="search-layout">
+        <div class="browse-head">
+          <p class="control-hint" id="roadSearchHint" data-i18n="roadSearchInstruction"></p>
+          <div class="mode-switch" id="directionSwitch">
+            <button type="button" data-mode="zh" data-i18n="directionZh"></button>
+            <button type="button" data-mode="en" data-i18n="directionEn"></button>
+          </div>
+          <div class="term-picker">
+            <label class="field-label" for="termSelect" data-i18n="roadTermPairLabel"></label>
+            <select id="termSelect" aria-describedby="roadSearchHint"></select>
+          </div>
+        </div>
+
+        <section class="summary-section" aria-labelledby="counterpartTitle">
+          <h2 id="counterpartTitle" data-i18n="counterpartSummary"></h2>
+          <div class="counterpart-list" id="summary"></div>
+          <div class="dist-chart" id="distChart"></div>
+        </section>
+
+        <section class="examples-section" aria-labelledby="examplesTitle">
+          <div class="table-head">
+            <h2 id="examplesTitle" data-i18n="examplesTitle"></h2>
+            <div class="grid-actions">
+              <label>
+                <span data-i18n="rowsPerPage"></span>
+                <select id="pageSize">
+                  <option value="10">10</option>
+                  <option value="25" selected>25</option>
+                  <option value="50">50</option>
+                  <option value="all" data-i18n="all"></option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p class="result-count" id="examplesCount"></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colChineseName"></th>
+                  <th data-i18n="colEnglishName"></th>
+                </tr>
+              </thead>
+              <tbody id="examplesBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination" hidden>
+            <button class="text-button" id="prevPage" type="button" data-i18n="previousPage"></button>
+            <span id="pageInfo"></span>
+            <button class="text-button" id="nextPage" type="button" data-i18n="nextPage"></button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot" id="siteFooter"></footer>
+    <script src="assets/vendor/d3.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261211"></script>
+    <script src="assets/js/core.js?v=20261211"></script>
+    <script>
+      App.parseQuery();
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get("mode")) {
+        App.state.mode = "zh";
+        App.writeQuery();
+      }
+      App.renderHeader("road-search");
+      App.applyI18n();
+
+      var rows = [];
+      var pageSize = "25";
+      var currentPage = 1;
+      var counterpart = new URLSearchParams(window.location.search).get("counterpart") || "";
+
+      function availableTerms() {
+        var key = App.state.mode === "zh" ? "road_term_zh" : "road_term_en";
+        return App.sortedEntries(App.countBy(rows, key));
+      }
+      function counterpartRows() {
+        var key = App.state.mode === "zh" ? "road_term_zh" : "road_term_en";
+        return rows.filter(function (r) { return r[key] === App.state.term; });
+      }
+      function exampleRows() {
+        var targetKey = App.state.mode === "zh" ? "road_term_en" : "road_term_zh";
+        var list = counterpartRows();
+        return counterpart ? list.filter(function (r) { return r[targetKey] === counterpart; }) : list;
+      }
+      function scrollToExamples() {
+        requestAnimationFrame(function () {
+          document.getElementById("examplesTitle").scrollIntoView({ block: "start" });
+        });
+      }
+      function setCounterpart(value, jumpToExamples) {
+        counterpart = counterpart === value ? "" : value;
+        currentPage = 1;
+        var p = new URLSearchParams(window.location.search);
+        if (counterpart) p.set("counterpart", counterpart);
+        else p.delete("counterpart");
+        window.history.replaceState(null, "", window.location.pathname + "?" + p.toString());
+        renderSummary();
+        renderDist();
+        renderExamples();
+        if (jumpToExamples) scrollToExamples();
+      }
+
+      function renderPage() {
+        document.querySelectorAll("#directionSwitch button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-mode") === App.state.mode ? "true" : "false");
+        });
+        var sel = document.getElementById("termSelect");
+        sel.innerHTML = "";
+        var placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = App.t("chooseTerm");
+        sel.appendChild(placeholder);
+        availableTerms().forEach(function (entry) {
+          var opt = document.createElement("option");
+          opt.value = entry[0];
+          opt.textContent = entry[0] + " (" + entry[1] + ")";
+          sel.appendChild(opt);
+        });
+        sel.value = availableTerms().some(function (entry) {
+          return entry[0] === App.state.term;
+        }) ? App.state.term : "";
+        renderSummary();
+        renderDist();
+        renderExamples();
+      }
+
+      function counterpartMap() {
+        var targetKey = App.state.mode === "zh" ? "road_term_en" : "road_term_zh";
+        return App.countBy(counterpartRows(), targetKey);
+      }
+
+      function renderSummary() {
+        var box = document.getElementById("summary");
+        box.innerHTML = "";
+        if (!App.state.term) {
+          var hint = document.createElement("p");
+          hint.className = "control-hint";
+          hint.textContent = App.t("chooseTermHint");
+          box.appendChild(hint);
+          return;
+        }
+        var entries = App.sortedEntries(counterpartMap());
+        entries.forEach(function (entry) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "counterpart-chip";
+          btn.innerHTML = "<strong>" + entry[0] + "</strong><span>" + entry[1] + "</span>";
+          if (entry[0] === counterpart) btn.classList.add("is-active");
+          btn.addEventListener("click", function () { setCounterpart(entry[0]); });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderDist() {
+        var el = document.getElementById("distChart");
+        d3.select(el).selectAll("*").remove();
+        var entries = App.sortedEntries(counterpartMap());
+        if (!entries.length) return;
+        var width = Math.max(280, el.clientWidth || 420);
+        var height = entries.length * 30 + 20;
+        var svg = d3.select(el).append("svg").attr("viewBox", "0 0 " + width + " " + height);
+        var max = entries[0][1];
+        var x = d3.scaleLinear().domain([0, max]).range([110, width - 12]);
+        entries.forEach(function (entry, i) {
+          var y = i * 30 + 14;
+          svg.append("text")
+            .attr("x", 104)
+            .attr("y", y)
+            .attr("text-anchor", "end")
+            .attr("font-size", 11)
+            .text(entry[0]);
+          svg.append("rect")
+            .attr("x", 110)
+            .attr("y", y - 9)
+            .attr("width", x(entry[1]) - 110)
+            .attr("height", 18)
+            .attr("fill", entry[0] === counterpart ? "#0c4a2f" : "#146b46")
+            .attr("fill-opacity", entry[0] === counterpart ? 0.95 : 0.7)
+            .attr("stroke", entry[0] === counterpart ? "#000" : "none")
+            .attr("stroke-width", entry[0] === counterpart ? 1.5 : 0)
+            .style("cursor", "pointer")
+            .on("click", function () { setCounterpart(entry[0], true); })
+            .append("title")
+            .text(entry[0] + ": " + entry[1]);
+          svg.append("text")
+            .attr("x", x(entry[1]) + 6)
+            .attr("y", y + 3)
+            .attr("font-size", 10)
+            .text(entry[1]);
+        });
+      }
+
+      function appendHighlighted(td, text, term, className) {
+        text = text === null || text === undefined ? "" : String(text);
+        term = term === null || term === undefined ? "" : String(term);
+        if (!term || term === "N/A") {
+          td.textContent = text;
+          return;
+        }
+        var sourceLower = text.toLowerCase();
+        var needle = term.toLowerCase();
+        var cursor = 0;
+        var found = false;
+        while (cursor < text.length) {
+          var index = sourceLower.indexOf(needle, cursor);
+          if (index === -1) break;
+          if (index > cursor) td.appendChild(document.createTextNode(text.slice(cursor, index)));
+          var span = document.createElement("span");
+          span.className = className;
+          span.textContent = text.slice(index, index + term.length);
+          td.appendChild(span);
+          cursor = index + term.length;
+          found = true;
+        }
+        if (!found) {
+          td.textContent = text;
+        } else if (cursor < text.length) {
+          td.appendChild(document.createTextNode(text.slice(cursor)));
+        }
+      }
+
+      function renderExamples() {
+        var examples = exampleRows();
+        var body = document.getElementById("examplesBody");
+        body.innerHTML = "";
+        if (!App.state.term) {
+          document.getElementById("examplesCount").textContent = "";
+          var pagination = document.getElementById("pagination");
+          pagination.hidden = true;
+          var hintRow = document.createElement("tr");
+          var hintCell = document.createElement("td");
+          hintCell.colSpan = 2;
+          hintCell.className = "table-empty-hint";
+          hintCell.textContent = App.t("chooseExampleHint");
+          hintRow.appendChild(hintCell);
+          body.appendChild(hintRow);
+          return;
+        }
+        var pages = pageSize === "all" ? 1 : Math.max(1, Math.ceil(examples.length / Number(pageSize)));
+        currentPage = Math.min(Math.max(1, currentPage), pages);
+        var start = pageSize === "all" ? 0 : (currentPage - 1) * Number(pageSize);
+        var shown = pageSize === "all" ? examples : examples.slice(start, start + Number(pageSize));
+        document.getElementById("examplesCount").textContent =
+          examples.length + " " + App.t("examplesCount");
+        shown.forEach(function (r) {
+          var tr = document.createElement("tr");
+          var zhTd = document.createElement("td");
+          appendHighlighted(zhTd, r.target_text, r.road_term_zh, "road-term-zh");
+          tr.appendChild(zhTd);
+          var enTd = document.createElement("td");
+          appendHighlighted(enTd, r.source_text, r.road_term_en, "road-term-en");
+          tr.appendChild(enTd);
+          body.appendChild(tr);
+        });
+        var pagination = document.getElementById("pagination");
+        pagination.hidden = pageSize === "all" || pages <= 1;
+        document.getElementById("pageInfo").textContent = App.t("page") + " " + currentPage + " / " + pages;
+        document.getElementById("prevPage").disabled = currentPage <= 1;
+        document.getElementById("nextPage").disabled = currentPage >= pages;
+      }
+
+      document.getElementById("directionSwitch").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        App.state.mode = btn.getAttribute("data-mode");
+        App.state.term = "";
+        counterpart = "";
+        currentPage = 1;
+        App.writeQuery();
+        renderPage();
+      });
+      document.getElementById("termSelect").addEventListener("change", function (e) {
+        App.state.term = e.target.value;
+        counterpart = "";
+        currentPage = 1;
+        App.writeQuery();
+        renderPage();
+      });
+      document.getElementById("pageSize").addEventListener("change", function (e) {
+        pageSize = e.target.value;
+        currentPage = 1;
+        renderExamples();
+      });
+      document.getElementById("prevPage").addEventListener("click", function () {
+        currentPage = Math.max(1, currentPage - 1);
+        renderExamples();
+        scrollToExamples();
+      });
+      document.getElementById("nextPage").addEventListener("click", function () {
+        currentPage += 1;
+        renderExamples();
+        scrollToExamples();
+      });
+      window.onAppI18n = renderPage;
+      window.onAppRender = renderPage;
+      App.loadData().then(function (data) { rows = data; renderPage(); });
+    </script>
+  </body>
+</html>
