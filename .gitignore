@@ -3,6 +3,7 @@
 
 !/.gitignore
 !/.nojekyll
+!/README.md
 !/*.html
 !/assets/
 !/assets/**
