@@ -74,13 +74,3 @@ data/
 
 Source spreadsheets, working scripts and intermediate files are kept outside
 the published repository.
-
----
-
-## 計劃簡介
-
-本網站以 4,557 條香港街道名稱作為研究語料，分別考察中英文道路通名與專名的
-對應關係，並透過互動圖表呈現翻譯模式、分類方法及主要發現。
-
-網站包含學習報告、AI 使用聲明、Codebook、全文檢索與互動視覺化，並提供英文及
-繁體中文介面。
